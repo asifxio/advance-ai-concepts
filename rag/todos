@@ -1,0 +1,16 @@
+## TODOs
+1. Multi-page automated crawling
+
+2. Content-change detection
+
+3. Incremental ingestion and updates
+
+4. Advanced retry and caching mechanisms
+
+5. Distributed ingestion and concurrency optimization
+
+6. Extraction validation: This is a simple first version. Later, we'll add entity-type compatibility rules and more sophisticated duplicate detection.
+
+
+## Questions
+1. The ontology that we have with Entity type and relationship type, They are limited to our defined ones. It doesn't have the capability to handle all kinds of documents. How does industry uses Graph RAG

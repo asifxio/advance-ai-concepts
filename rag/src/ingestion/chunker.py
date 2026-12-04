@@ -20,7 +20,7 @@ def generate_chunk_id(
 
     digest = hashlib.sha256(identity.encode("utf-8")).hexdigest()
 
-    return f"Chunk_{digest[:20]}"
+    return f"chunk_{digest[:20]}"
 
 
 def split_into_sections(
@@ -46,9 +46,10 @@ def split_into_sections(
     sections = []
 
     # heading_stack = [None, None, None, None, None, None]) to represent heading levels H1 through H6, then reads the Markdown line by line
-    heading_stack = [None] * 6  
+    heading_stack = [None] * 6
     current_lines = []
     current_path = [document_title]
+    inside_code = False
 
     def save_section():
         body = "\n".join(current_lines).strip()
@@ -57,8 +58,12 @@ def split_into_sections(
             sections.append((current_path.copy(), body))
 
     for line in markdown.splitlines():
+        if line.strip().startswith(("```", "~~~")):
+            inside_code = not inside_code
+            current_lines.append(line)
+            continue
 
-        match = re.match(r"^(#{1,6})\s+(.+)$", line)
+        match = None if inside_code else re.match(r"^(#{1,6})\s+(.+)$", line)
 
         if match:
             save_section()
@@ -141,6 +146,21 @@ def split_large_block(
         12345678901234567890123456789012345
         Cherry tart
     """
+    lines = block.splitlines()
+    if (
+        len(lines) >= 2
+        and lines[0].strip().startswith(("```", "~~~"))
+        and lines[-1].strip() in {"```", "~~~"}
+    ):
+        open_fence = lines[0].strip()
+        close_fence = lines[-1].strip()
+        inner_max = max_chars - len(open_fence) - len(close_fence) - 2
+        if inner_max > 0:
+            inner = "\n".join(lines[1:-1])
+            return [
+                f"{open_fence}\n{part}\n{close_fence}"
+                for part in split_large_block(inner, inner_max)
+            ]
 
     parts = []
     current = ""

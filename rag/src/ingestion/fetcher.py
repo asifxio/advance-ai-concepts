@@ -27,5 +27,5 @@ def fetch_page(url: str)-> FetchResult:
 
     return FetchResult(
         html=response.text,
-        final_url=(response.url)
+        final_url=str(response.url),
     )

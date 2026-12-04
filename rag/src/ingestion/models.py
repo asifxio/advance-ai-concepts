@@ -6,6 +6,7 @@ class Document:
     document_id: str
     source_name: str
     source_url: str
+    title: str
     description: Optional[str]
     language: Optional[str]
     published_date: Optional[str]
