@@ -1,0 +1,84 @@
+{
+  "entities": [
+    {
+      "entity_id": "entity_8f3a576cc2f88f827f5ea9fe",
+      "name": "BaseModel",
+      "canonical_name": "BaseModel",
+      "entity_type": "Class",
+      "namespace": "pydantic",
+      "aliases": [
+        "BaseModel"
+      ],
+      "descriptions": [
+        "Base class for defining schema in Pydantic via models"
+      ],
+      "source_chunk_ids": [
+        "chunk_1d5d0262fff5d819b9c0"
+      ]
+    },
+    {
+      "entity_id": "entity_e4db157d236fd2655ce66c39",
+      "name": "dataclasses",
+      "canonical_name": "dataclasses",
+      "entity_type": "Module",
+      "namespace": "pydantic",
+      "aliases": [
+        "dataclasses"
+      ],
+      "descriptions": [
+        "Python's dataclasses module"
+      ],
+      "source_chunk_ids": [
+        "chunk_1d5d0262fff5d819b9c0"
+      ]
+    },
+    {
+      "entity_id": "entity_12fcac3c100e1c5df9069fa9",
+      "name": "Pydantic",
+      "canonical_name": "pydantic",
+      "entity_type": "Library",
+      "namespace": "",
+      "aliases": [
+        "Pydantic"
+      ],
+      "descriptions": [
+        "A library known for the task of validation"
+      ],
+      "source_chunk_ids": [
+        "chunk_13b0edab28c506932b42"
+      ]
+    },
+    {
+      "entity_id": "entity_971794f8135ac5842dad8873",
+      "name": "validation",
+      "canonical_name": "validation",
+      "entity_type": "Concept",
+      "namespace": "",
+      "aliases": [
+        "validation"
+      ],
+      "descriptions": [
+        "The process of instantiating a model that adheres to specified types and constraints"
+      ],
+      "source_chunk_ids": [
+        "chunk_13b0edab28c506932b42"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "relationship_id": "rel_78176284d1c6bc457bea249b",
+      "source_entity_id": "entity_12fcac3c100e1c5df9069fa9",
+      "target_entity_id": "entity_971794f8135ac5842dad8873",
+      "relationship_type": "PROVIDES",
+      "evidence": [
+        {
+          "chunk_id": "chunk_13b0edab28c506932b42",
+          "document_id": "doc_7a3038a8184f6c10",
+          "evidence": "This task, which Pydantic is well known for, is most widely recognized as “validation” in colloquial terms",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}
