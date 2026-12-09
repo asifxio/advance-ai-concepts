@@ -2,7 +2,6 @@ import re
 
 from src.extraction.models import ExtractionResult
 
-
 """
 {
   "entities": [
@@ -72,8 +71,8 @@ def validate_extraction(
         evidence = normalize_text(relationship.evidence)
         original = normalize_text(source_text)
 
-        if evidence not in original:
-            errors.append(f"Evidence not found in source: {evidence}")
+        if not evidence or evidence not in original:
+            errors.append(f"Missing or unsupported evidence: {evidence}")
 
         # 5. Check self-referencing relationships
         if relationship.source_entity_id == relationship.target_entity_id:

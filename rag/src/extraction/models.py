@@ -24,6 +24,7 @@ RelationshipType = Literal[
     "CALLS",
     "PROVIDES",
     "CONFIGURED_WITH",
+    "BELONGS_TO",
 ]
 
 
@@ -69,3 +70,40 @@ class ExtractionResult(BaseModel):
     relationships: list[ExtractedRelationship] = Field(
         default_factory=list
     )
+
+
+class ResolvedEntity(BaseModel):
+
+    entity_id: str
+    name: str
+    canonical_name: str
+    entity_type: EntityType
+    namespace: str = ""
+    aliases: list[str] = Field(default_factory=list)
+    descriptions: list[str] = Field(default_factory=list)
+    source_chunk_ids: list[str] = Field(default_factory=list)
+
+
+class RelationshipEvidence(BaseModel):
+
+    chunk_id: str
+    document_id: str
+    evidence: str
+    confidence: float = Field(ge=0.0, le=1.0)
+
+
+class ResolvedRelationship(BaseModel):
+
+    relationship_id: str
+    source_entity_id: str
+    target_entity_id: str
+    relationship_type: RelationshipType
+    evidence: list[RelationshipEvidence] = Field(
+        default_factory=list
+    )
+
+
+class ResolvedGraph(BaseModel):
+
+    entities: list[ResolvedEntity]
+    relationships: list[ResolvedRelationship]

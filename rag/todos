@@ -11,6 +11,190 @@
 
 6. Extraction validation: This is a simple first version. Later, we'll add entity-type compatibility rules and more sophisticated duplicate detection.
 
+7. Our current deterministic entity resolver is a good MVP, but it makes several simplifying assumptions that would become problematic with a larger corpus. I'd add the following backlog to your TODO list and revisit it after completing the core Graph RAG architecture.
+
+# **Entity Resolution — Improvement Backlog**
+
+## **P1 — High priority**
+
+These improvements directly affect the correctness of the knowledge graph.
+
+**Corpus-wide entity resolution**
+
+Process all extraction files through a shared resolver instead of creating a new resolver for every document. Enable deduplication and relationship aggregation across the entire corpus.
+
+**Improve namespace resolution**
+
+Replace the current `source_name` heuristic with actual package and module identification. A class mentioned in FastAPI documentation does not necessarily belong to FastAPI.
+
+**Fully qualified entity names**
+
+Resolve software symbols using qualified names such as `pydantic.BaseModel` and `httpx.Client`. Distinguish classes, functions and methods with identical names in different modules.
+
+**Handle inconsistent entity classifications**
+
+Detect cases where the LLM classifies the same entity as a `Library` in one chunk and a `Package` or `Framework` in another. Introduce type reconciliation rules without blindly merging incompatible entities.
+
+**Embedding-based entity matching**
+
+Generate embeddings from entity names and descriptions to discover potential duplicates that deterministic normalization cannot identify.
+
+**Entity disambiguation**
+
+Distinguish entities with identical or similar names but different meanings. Use namespace, entity type, descriptions and surrounding context to establish identity.
+
+**Evaluate entity resolution accuracy**
+
+Create a manually labeled dataset of matching and non-matching entity pairs. Measure precision, recall, F1-score, false merges and missed merges.
+
+## **P2 — Medium priority**
+
+These improvements make resolution more intelligent, reliable and scalable.
+
+**Improve canonical name selection**
+
+Select consistent, human-readable canonical names instead of relying on whichever mention was processed first. Evaluate the LLM-generated canonical name rather than ignoring it entirely, as our current resolver does.
+
+**Fuzzy string matching**
+
+Use algorithms such as Levenshtein distance and Jaro-Winkler similarity to identify spelling variations and potential duplicates.
+
+**Dynamic alias discovery**
+
+Discover aliases from documentation and verified resolution decisions instead of relying exclusively on a hardcoded alias dictionary.
+
+**Similarity threshold tuning**
+
+Experiment with embedding and string similarity thresholds using labeled entity pairs. Consider different thresholds for different entity types.
+
+**Multi-stage entity resolution**
+
+Combine exact matching, alias matching, fuzzy matching, embedding similarity and contextual verification into a unified resolution pipeline.
+
+**LLM-assisted entity resolution**
+
+Use an LLM to evaluate ambiguous merge candidates when deterministic and semantic matching cannot confidently establish identity.
+
+**Relationship deduplication and reconciliation**
+
+Detect semantically overlapping relationships, conflicting facts and duplicate evidence. Preserve meaningful distinctions between relationship types.
+
+**Entity description consolidation**
+
+Combine multiple source-backed descriptions into a coherent entity description while preserving provenance and avoiding unsupported claims.
+
+**Resolution audit logging**
+
+Record which entities were merged, the matching method, similarity scores and the reason behind each decision.
+
+## **P3 — Production-level improvements**
+
+These are useful when the system grows beyond our initial portfolio project.
+
+**Incremental entity resolution**
+
+Resolve newly extracted entities against the existing knowledge graph without rebuilding the entire graph.
+
+**Persistent entity registry**
+
+Replace the in-memory-only registry with a persistent entity lookup mechanism.
+
+**Stable entity identity management**
+
+Preserve existing entity IDs when canonical names, namespaces or normalization rules change.
+
+**Merge rollback and entity splitting**
+
+Support undoing incorrect merges and restoring the original relationships and evidence.
+
+**Candidate blocking and indexing**
+
+Reduce the number of entity comparisons using type filters, namespace filters and approximate nearest-neighbor search.
+
+**Human-in-the-loop resolution**
+
+Introduce a review mechanism for ambiguous or low-confidence merge decisions.
+
+**Version-aware entity resolution**
+
+Distinguish version-specific software entities and behavior, such as Pydantic V1 and Pydantic V2 APIs, where the distinction matters.
+
+**Resolution regression testing**
+
+Expand unit and integration tests to cover aliases, namespaces, ambiguous names, conflicting types, repeated ingestion and relationship remapping.
+
+## **What our future resolver should look like**
+
+**Extracted entity**
+
+Name, type, description, context
+
+**Normalization and namespace resolution**
+
+**Exact and alias matching**
+
+Deterministic matching
+
+Verified match
+
+Reuse ID
+
+No match ↓
+
+**Candidate retrieval**
+
+Type and namespace filtering
+
+**Fuzzy matching**
+
+Lexical similarity
+
+**Embedding matching**
+
+Semantic similarity
+
+**Contextual identity verification**
+
+Rules + optional LLM verification
+
+**Merge**
+
+Same entity
+
+**Review**
+
+Ambiguous
+
+**Create**
+
+New entity
+
+**Persistent entity registry**
+
+Canonical identities, aliases, provenance and audit history
+
+## **Technologies and concepts we'll learn**
+
+| Concept                       | Application                           |
+| ----------------------------- | ------------------------------------- |
+| Unicode normalization         | Consistent text representation        |
+| Levenshtein distance          | String similarity                     |
+| Jaro-Winkler similarity       | Name matching                         |
+| Cosine similarity             | Semantic matching                     |
+| Approximate nearest neighbors | Efficient candidate retrieval         |
+| Entity disambiguation         | Distinguishing similar entities       |
+| Record linkage                | Matching independent entity records   |
+| Entity linking                | Connecting mentions to known entities |
+| Precision, recall and F1      | Resolution evaluation                 |
+| Clustering                    | Grouping equivalent entity mentions   |
+| Candidate blocking            | Reducing computational complexity     |
+
+**One important engineering principle:** semantic similarity is not entity equivalence. Two entities can be extremely similar without being the same entity. We should prioritize avoiding incorrect merges, because they can introduce false multi-hop paths throughout our knowledge graph.
+
+I've deliberately prioritized correctness over scalability in this backlog. The priorities are engineering recommendations rather than conclusions from measured performance, since we haven't evaluated our resolver on a large corpus yet.
+
+For now, keep our existing deterministic resolver. We'll treat corpus-wide resolution as a necessary integration step when we populate Neo4j with multiple documents, but defer the remaining improvements until the core project is working.
+
 
 ## Questions
 1. The ontology that we have with Entity type and relationship type, They are limited to our defined ones. It doesn't have the capability to handle all kinds of documents. How does industry uses Graph RAG
