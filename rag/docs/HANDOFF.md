@@ -1,5 +1,64 @@
 # Handoff — resume existing project
 
+## Phase 1 completion target - 2026-12-12
+
+Learner wants to finish Phase 1 today through the build-along. Verified 84 saved chunks across three documents and two saved extraction records from one document. Read-only Neo4j query found four Entity nodes and one Evidence node. EXPLAIN verified support for parameterized relationship types. Current importer selects only the first edge and hardcodes PROVIDES. Next learner exercise: import every resolved edge with its declared type and verify replay. Remaining Phase 1 gates include multi-document resolution and persistence, extraction retry/cache/cost checks, and end-to-end acceptance. No source changes or live extraction in this checkpoint.
+
+## Lesson 6 Python graph retrieval verified by learner - 2026-12-12
+
+Learner ran uv run python -m scripts.read_graph_evidence with Pydantic and posted the PROVIDES validation fact, a supporting quote, and chunk_13b0edab28c506932b42. This verifies the sample Python retrieval path for one known entity. Next exercise: render a deterministic cited answer and verify the existing empty-result path with an unknown entity before introducing LLM generation. No source edits in this turn.
+
+## Lesson 6 script organization - 2026-12-12
+
+Run the relocated importer with uv run python -m scripts.import_sample_graph. The Python retriever file was not present. Continue the exercise by creating scripts/read_graph_evidence.py and invoking it as a module.
+
+## Lesson 6 Python retrieval checkpoint - 2026-12-12
+
+Learner confirmed seeing validation from the Neo4j Browser query. Quote and chunk values and write replay counts were not pasted. Next build-along exercise: run the same graph traversal from a separate Python script with a parameterized source name and inspect the fact, quote and chunk ID before using the result as LLM context. Python retrieval execution pending.
+
+## Lesson 6 evidence build-along - 2026-12-12
+
+Learner requested continuation after relationship exercise. Prior edge exercise output not supplied. Show how to map the saved evidence into parameters, derive evidence ID with existing generate_id, and merge evidence nodes with the same Cypher statement as the edge. Expected first/replay counts explained. Learner execution pending. Next practice: read the saved edge and its source quote as the first graph retrieval result.
+
+## Lesson 6 relationship build-along - 2026-12-12
+
+Learner requested continuation after the entity batch exercise. Batch terminal results were not supplied. Teach writing the saved PROVIDES edge with matched endpoints and a parameterized stable relationship ID, followed by replay. Sample only. Exercise output pending. Next attach provenance within the same transaction.
+
+## Lesson 6 learner build-along - 2026-12-12
+
+Learner posted a successful first Pydantic write (one node created) and confirmed the expected replay result; second terminal output was not supplied. Next learner task: replace the single-entity write with a parameterized UNWIND query over all four saved entities. Verify processed count and replay creation count, then build relationship writes. Batch exercise execution pending.
+
+## Build-along checkpoint - 2026-12-12
+
+Learner clarified that the goal is to learn by building the GraphRAG project together. Each implementation step should explain the purpose, provide a concrete task the learner can run, and review their code and output. Lesson 6 resumes with a learner-run Python script that loads the existing ResolvedGraph JSON and writes one real entity using parameterized Cypher. Learner execution pending. The earlier rollback exercise was mentor-run only.
+
+## Lesson 6 live Neo4j exercise - 2026-12-12
+
+Bolt authentication verified. The learner acknowledged the design lesson. Mentor ran a rollback-only Cypher exercise: first write and replay each had 1 edge/1 evidence, then a second chunk gave 1 edge/2 evidence. After explicit rollback a new transaction found no exercise data. Next practical step: walk through a Python writer for the real ResolvedGraph and verify replay across committed transactions in a test instance. Wait for explicit approval before editing source.
+
+## Neo4j exercise preflight - 2026-12-12
+
+Ran docker compose ps -a neo4j. The Docker Desktop Linux engine pipe returned access denied. TCP port 7687 accepted a connection. Neo4j authentication was not verified. Container state remains unknown. No database write or persistence test was performed. Resume by establishing access to the local Neo4j instance, then run the sample import and replay exercise.
+
+## Latest Lesson 6 continuation - 2026-12-12
+
+Evidence nodes and one transaction per fact plus supplied evidence were discussed as a design proposal. Next checkpoint is to review the mapping and test one sample import, identical replay, new evidence, and rollback before bulk ingestion. Repository source edits require explicit approval.
+
+## Latest continuation - 2026-12-12
+
+Lesson 6 now introduces CREATE/MERGE, node identity-only matching, SET mutable properties, entity-ID uniqueness, and matching endpoints before a parameterized PROVIDES relationship MERGE. Teaching templates only: Entity label not an accepted production decision, evidence not yet mapped, no queries executed. Understanding unassessed. Next: evidence storage design and atomic transaction boundary, then small implementation with source-edit approval. Avoid another prerequisite quiz. Inspected compose (Neo4j 5.26 Community configured; localhost ports/named volumes); runtime unverified. No source edits, DB calls or tests.
+
+
+## Latest clarification - 2026-12-12
+
+Supersedes pending relationship-ID prediction: learner did not know why chunk_id is excluded. Mentor gave two-chunk example distinguishing fact identity from evidence identity; adding chunk_id splits a shared fact across chunks, though identical replay could still deduplicate. Understanding developing, not demonstrated for this distinction. Next: explain database match-or-create using existing stable IDs; no further checkpoint required before explanation. Lesson 6 continues; no source changes or tests/DB calls.
+
+
+## Latest learning resume - 2026-12-12
+
+Supersedes earlier pending prediction. Learner correctly answered: retain one Pydantic PROVIDES validation relationship and append new supporting evidence. Mentor clarified identical replay deduplication, introduced idempotency and traced source/type/target identity plus chunk/quote evidence matching in current resolver. Understanding demonstrated for aggregation only; Lesson 6 not complete. Pending: learner explains why chunk ID/quotation must not determine relationship ID. Next: review explanation, then database write semantics; no implementation authorized. No new tests, source edits or DB calls. Untracked docker-compose.yml left untouched/unassessed; earlier implementation snapshot is historical.
+
+
 ## Current resume snapshot — 2026-12-10
 
 - Learning: Lesson 6 - Neo4j and Graph Persistence. Historical exact subtopic unknown. Mentor-led resumption uses saved Pydantic PROVIDES validation edge to introduce persistence, identity and provenance; learner prediction pending. Completion/mastery unassessed. Preserve numbering.

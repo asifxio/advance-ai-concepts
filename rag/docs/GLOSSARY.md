@@ -29,3 +29,22 @@ Definitions below are reference material, not proof these topics were learned. A
 | Baseline / ablation | Reference comparison / experiment removing a component |
 
 When a concept is studied, refine definition and add lesson reference, example and caveat as appropriate. Mark reference-only vs covered, without implying mastery. Preserve definitions when reorganizing.
+
+## Lesson 6 terminology introduced - 2026-12-12
+
+Idempotency: applying the same input again leaves the intended stored state unchanged. Resolver example: repeating an identical valid record in the same resolver instance adds neither an identical relationship nor duplicate chunk/quotation evidence. A new supporting chunk is new input and may add evidence. Term introduced by mentor; learner application not yet assessed. Database idempotency has not been implemented or verified by this explanation.
+
+## Lesson 6 Cypher terms introduced - 2026-12-12
+
+- CREATE: create the specified new graph elements.
+- MATCH: find existing graph patterns; no creation.
+- MERGE: reuse an exact matching pattern, otherwise create it. Matching properties determine identity for that operation; database uniqueness constraints provide separate integrity enforcement.
+- SET: assign properties independently of the identity pattern.
+- Property uniqueness constraint: enforce unique property values within a node label or relationship type; does not itself require the property to exist.
+
+Sources: https://neo4j.com/docs/cypher-manual/5/clauses/merge/ and https://neo4j.com/docs/cypher-manual/5/constraints/create-constraints/ . Terms introduced via illustrative queries; learner application unassessed.
+
+## Lesson 6 evidence terminology - 2026-12-12
+
+Atomic transaction: the grouped writes commit together or roll back together. Example: the fact edge and the supplied evidence for it form one unit of work. Introduced in Lesson 6. Learner application unassessed.
+

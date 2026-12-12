@@ -1,5 +1,18 @@
 # Decisions
 
+## Lesson 6 script organization - 2026-12-12
+
+Use the existing scripts/ directory for runnable GraphRAG exercises. Keep reusable modules under src/. Launch scripts with python -m from the repository root so project imports and root-relative paths resolve.
+
+## P03 - proposed evidence persistence - 2026-12-12
+
+Proposal for review: preserve the direct typed edge and use separately queryable Evidence nodes keyed by an ID derived from relationship ID, chunk ID and exact quote, matching resolver deduplication. Reuse relationship ID to look up evidence. Use an evidence ID uniqueness constraint and write the fact and its supplied evidence in one transaction. Serialized JSON would be simpler to store but require decoding and explicit merge logic. Evidence lookup adds a query pattern. Check first import, replay, second source and forced rollback before adoption.
+
+## P02 - illustrative persistence mapping - 2026-12-12
+
+Status: proposed teaching example only; no learner adoption or implementation. Entity nodes matched by entity_id under a common Entity label, mutable name assigned with SET; PROVIDES edge matched between resolved endpoint nodes with relationship_id. Entity uniqueness constraint shown as an integrity prerequisite. Rationale: directly demonstrate current resolver identities without including evidence or mutable names in matching patterns. Alternative entity-type labels and evidence representation remain open. No schema or architecture change applied; validation pending future approved implementation and duplicate-ingestion tests.
+
+
 ## Observed repository choices — recovered 2026-12-10
 
 These are in-use code/configuration choices, not recovered learner approval or historical rationale. No architecture decision was newly accepted during inspection.
