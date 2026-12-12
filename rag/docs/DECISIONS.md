@@ -1,5 +1,19 @@
 # Decisions
 
+## Phase 1 baseline and Phase 2 identity contract - 2026-12-13
+
+- **Verified design in use:** Evidence nodes are keyed by relationship ID, chunk ID, and exact quote. The graph import preserves existing IDs and writes the input graph in one transaction. This supports replay and direct lookup of source quotes.
+- **Resolution baseline:** Deterministic identity rules produced the verified corpus. The original embedding-based matching proposal and namespace refinement remain deferred. Resolution accuracy has not been measured.
+- **Phase 2 requirement:** Reuse the original chunk ID in vector records. The embedding model, dimension, metric, and index configuration remain open.
+
+## Phase 1 batched extraction - 2026-12-12
+
+Use bounded multi-chunk requests, per-chunk citation validation, one grouped retry for invalid records with validation feedback, and stop with a saved checkpoint on provider quota errors. Preserve existing valid cache keys because records retain the same contract. The previous single-chunk token estimate is historical; batching changes actual usage.
+
+## Phase 1 graph importer - 2026-12-12
+
+Implemented graph-level atomic import and one evidence node per relationship ID, chunk ID and exact quote. Existing stable IDs are preserved and the relationship type comes from the validated model. This keeps Neo4j traversal and evidence lookup compatible with the sample.
+
 ## Lesson 6 script organization - 2026-12-12
 
 Use the existing scripts/ directory for runnable GraphRAG exercises. Keep reusable modules under src/. Launch scripts with python -m from the repository root so project imports and root-relative paths resolve.

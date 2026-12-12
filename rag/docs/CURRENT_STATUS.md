@@ -1,5 +1,60 @@
 # Current status
 
+## Current implementation and learning checkpoint - 2026-12-13
+
+| Area | Status | Evidence |
+|---|---|---|
+| Corpus and extraction | Verified for this run | Three documents, 84 chunks processed, 83 valid, one excluded for a quote that failed validation |
+| Resolution and graph import | Core Phase 1 verified | 80 entities, 37 typed relationships, 53 evidence records. The learner's replay created zero new entities, edges, or evidence nodes |
+| Source traceability | Verified | Read-only checks matched corpus IDs and typed endpoints in Neo4j and all 53 stored quotes to the source chunks under whitespace normalization |
+| Vector retrieval | Next phase | Phase 2 has not started. The embedding model, dimension, pgvector schema and retrieval measurements remain to be established |
+
+Lesson 6 practical work has covered Neo4j persistence, evidence, replay, and basic graph retrieval. The learner demonstrated understanding of the file handoffs and supplied the import verification. Broader mastery has not been assessed. Deferred graph work includes embedding-based matching and improving namespace resolution. See [HANDOFF.md](HANDOFF.md) for the next teaching step. Earlier dated checkpoints below are historical.
+
+## Phase 1 core acceptance - 2026-12-13
+
+Learner posted the corpus import and replay: replay processed 80 entities and 37 relationships and created zero entities, relationships or evidence. Mentor read-only checks matched all 80 corpus entity IDs, 37 typed relationships and endpoints, and 53 evidence records in Neo4j, and verified every stored quote against the original identified chunk using validator whitespace rules. Core Phase 1 deliverable verified with deterministic resolution. One invalid extraction was excluded; embedding-based matching and namespace refinement remain deferred. Phase 2 starts with embedding the original chunks while preserving their IDs.
+
+## Phase 1 corpus resolution - 2026-12-13
+
+Verified matching chunk coverage across all three extraction files and resolved the valid records into data/resolved/corpus.json. Output contains 80 entities, 37 relationships and 53 evidence items. Next: import into Neo4j, replay, and check provenance. No model calls or database writes.
+
+## Phase 1 first full document extracted - 2026-12-13
+
+Learner posted live batched run for doc_7a3038a8184f6c10: 57 processed, 56 valid, one invalid, zero failed or unprocessed. Saved JSONL confirms the invalid chunk was rejected for an unsupported model_dump_json quote. Other two documents each have one valid sample record. Next: finish their extraction, then resolve only valid records and report the exclusion. No agent model calls or database writes.
+
+## Phase 1 batched extraction - 2026-12-12
+
+User reported Gemini free-tier 429 after the one-request-per-chunk runner hit 15 requests per minute. Batching now defaults to six chunks, with 17 cache entries found and an estimated 12 first-pass requests for remaining corpus chunks. Live batched execution pending.
+
+## Phase 1 extraction cost sample - 2026-12-12
+
+Learner supplied one valid extraction from the third document and callback usage of 1,718 input and 328 output tokens on Gemini 3.5 Flash-Lite. Google Gemini Developer API Standard paid prices verified at $0.30 input and $2.50 output per 1M tokens (https://ai.google.dev/gemini-api/docs/pricing). Read-only cache audit: 2 matching entries for 84 chunks. One-sample projection for remaining calls is USD 0.1095, before variation and retries. Next: learner runs full extraction and checks counters before combined resolution and Neo4j replay. No agent model calls.
+
+## Phase 1 live cache and cross-document checkpoint - 2026-12-12
+
+Learner confirmed the repeated one-chunk extraction for a second document was a cache hit with no model call. Offline resolution of the saved extraction inputs to a temporary output yielded 5 entities, 1 relationships, and 1 evidence items. Next: capture input/output token usage on a representative small sample and estimate full extraction cost before bulk ingestion. No additional model calls or Neo4j writes performed in this check.
+
+## Phase 1 multi-file resolution - 2026-12-12
+
+Multi-input resolution is implemented. Single-file output matches the existing saved graph. Replaying a duplicate copy as another input produced 4 entities, 1 relationship, and 1 evidence item across 4 input records. Distinct real documents still need extraction before corpus acceptance.
+
+## Phase 1 extraction cache verified offline - 2026-12-12
+
+Learner implemented and wired extract_with_cache and stated understanding. Temporary-directory fake-extractor checks verified a cache hit on replay, fresh extraction for changed document hash or model, and no caching of invalid results. No paid calls made. Next Phase 1 exercise: run corpus-wide resolution on saved extraction JSONL files with one shared EntityResolver while preparing a representative cost sample before full extraction.
+
+## Phase 1 validation retry verified offline - 2026-12-12
+
+Learner added extract_with_validation_retry and wired it into the runner. Mock checks passed for valid, invalid-then-valid, and invalid-twice paths and verified call counts. The retry repeats the same prompt; feedback is a proposed improvement. Next learner task: reuse valid chunk results using a versioned cache key that reflects the document and extraction inputs. No paid calls made.
+
+## Phase 1 extraction retry exercise - 2026-12-12
+
+Reviewed extract_chunk and run_extraction. The current runner labels a validation failure invalid after the first result and reports exceptions separately. Teaching exercise: retry an invalid result once and keep the last validation result for inspection, preserving current exception handling. Explicitly excludes provider backoff and cache for this step. Next verify with a fake extractor, then add document-hash caching and estimate live run cost. No source changes or paid extraction.
+
+## Phase 1 graph importer - 2026-12-12
+
+General ResolvedGraph JSON importer verified for the saved sample and two relationship types in a rollback-only exercise. Full corpus extraction, shared resolution and Phase 1 acceptance remain open.
+
 ## Phase 1 completion target - 2026-12-12
 
 Learner wants to finish Phase 1 today through the build-along. Verified 84 saved chunks across three documents and two saved extraction records from one document. Read-only Neo4j query found four Entity nodes and one Evidence node. EXPLAIN verified support for parameterized relationship types. Current importer selects only the first edge and hardcodes PROVIDES. Next learner exercise: import every resolved edge with its declared type and verify replay. Remaining Phase 1 gates include multi-document resolution and persistence, extraction retry/cache/cost checks, and end-to-end acceptance. No source changes or live extraction in this checkpoint.
@@ -59,7 +114,7 @@ Learner needed explanation of why chunk_id is excluded from relationship identit
 Lesson 6 remains in progress. Learner correctly explained one relationship with aggregated new evidence. Mentor clarified exact replay adds no duplicate evidence and traced relationship identity/evidence deduplication in EntityResolver.process_record. Pending prediction: why exclude chunk ID/quotation from relationship identity? Next: review answer, then database write semantics. No source edits, tests or DB calls this turn; implementation/test snapshot below remains historical (2026-12-10). Untracked docker-compose.yml observed but not inspected; do not infer database status from it.
 
 
-## Current inspected checkpoint — 2026-12-10
+## Historical inspected checkpoint — 2026-12-10
 
 Supersedes historical implementation unknowns below. Evidence, exact commands and limitations: [MIGRATION_AUDIT.md](MIGRATION_AUDIT.md), repository recovery section.
 
@@ -85,7 +140,7 @@ Learning remains **Lesson 6 — Neo4j and Graph Persistence**, reconfirmed by le
 
 **As of migration: 2026-12-09.** No repository inspection or project test execution was available. All implementation unknowns below are evidence gaps, not claims that work is absent.
 
-## Learning position
+## Historical learning position at migration
 Latest confirmed lesson: **Lesson 6 — Neo4j and Graph Persistence**. See LEARNING_LOG.md for canonical history and resume point. Detailed lesson record is not recovered. Do not infer implementation completion from learning.
 
 ## Implementation inventory to recover
@@ -105,7 +160,7 @@ Latest confirmed lesson: **Lesson 6 — Neo4j and Graph Persistence**. See LEARN
 ## Confirmed project intent
 Hybrid graph + vector retrieval, shared chunk IDs, provenance, entity resolution, safe graph queries, citation validation and vector baseline evaluation. See original brief and PROJECT_OVERVIEW.md.
 
-## Next implementation action
+## Historical implementation action at migration
 Read-only repository inspection; record actual files, symbols, stack, Git status and existing tests/results. Distinguish code present from behavior tested and verified. Identify exact unfinished task and blockers before planning changes. Do not run costly or destructive operations without approval.
 
 ## Update rule

@@ -1,0 +1,1 @@
+{"chunk_id": "chunk_f033f58de0e7b6446c90", "document_id": "doc_96a1dcdf94e2ec17", "extraction": {"entities": [{"id": "e1", "name": "FastAPI", "canonical_name": "FastAPI", "entity_type": "Framework", "description": "A web framework featuring a dependency injection system"}], "relationships": []}, "validation": {"is_valid": true, "errors": []}, "status": "valid"}

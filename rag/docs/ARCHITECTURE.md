@@ -1,5 +1,29 @@
 # Architecture
 
+## Implemented pipeline · 2026-12-13
+
+| Stage | Entry point or artifact | Output |
+|---|---|---|
+| Chunking | `data/chunks/doc_*.jsonl` | 84 chunks across three documents, each with a stable chunk ID |
+| Extraction | `src.extraction.run_extraction` | One JSONL per document in `data/extractions/`. Up to six uncached chunks per request by default. Per-chunk validation, cache, and one grouped validation retry |
+| Resolution | `src.extraction.run_resolution` | One shared deterministic resolver combines the valid records into `data/resolved/corpus.json` |
+| Persistence | `scripts.import_sample_graph` | Typed Neo4j edges, entity nodes, and separate evidence nodes linked by relationship ID, all written in one transaction per graph |
+| Sample lookup | `scripts.read_graph_evidence` | A parameterized Python lookup for outgoing `PROVIDES` edges and their source quotes |
+
+All 80 corpus entity IDs, 37 typed edges and 53 quotes were verified against Neo4j. Each corpus quote matched its original chunk under the validator's whitespace rules. The pgvector path, routing, grounded answer generation, API, and evaluation remain target architecture. The original chunk ID is the planned join between graph evidence and vector search.
+
+## Phase 1 batched extraction - 2026-12-12
+
+Extraction CLI groups uncached chunks from one document in one structured invocation, matches results by chunk ID and validates every result against its original text. Existing per-chunk JSONL and cache formats remain compatible.
+
+## Phase 1 multi-file resolution - 2026-12-12
+
+run_resolution.main now accepts one or more extraction JSONL files, applies one in-memory EntityResolver across all inputs, and writes one ResolvedGraph JSON. Default output retains the input stem for one file and uses corpus.json for multiple files.
+
+## Phase 1 graph importer - 2026-12-12
+
+The Neo4j importer in scripts/import_sample_graph.py takes ResolvedGraph JSON and writes entities (including canonical names and aliases), typed relationships and evidence nodes in one transaction. Evidence nodes reference the matching relationship ID. Python evidence retrieval is verified for the saved sample.
+
 ## Actual inspected architecture — 2026-12-10
 
 This section supersedes the historical unrecovered statement below; target remains separate.

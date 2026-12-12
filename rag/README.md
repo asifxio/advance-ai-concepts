@@ -1,5 +1,13 @@
 # Enterprise Knowledge Graph RAG — migration guide
 
+## Current project checkpoint · 2026-12-13
+
+The core Phase 1 graph pipeline is verified on three documents. Extraction processed **84 chunks** and accepted **83 records**. The resulting Neo4j corpus contains **80 entities, 37 typed relationships, and 53 supporting quotes**. Importing the same corpus again created zero new graph records.
+
+**Next:** Phase 2, semantic retrieval with PostgreSQL and pgvector. Use the original chunks and preserve their chunk IDs. See the [handoff](docs/HANDOFF.md), [current status](docs/CURRENT_STATUS.md), and [roadmap](docs/ROADMAP.md).
+
+The migration notes below are historical.
+
 ## Repository inspection checkpoint — 2026-12-10
 
 Existing project recovered: ingestion, structured extraction, deterministic per-file entity resolution and JSON graph output. Three saved documents / 84 chunks; sample extraction: 2 valid records -> 4 entities / 1 relationship. Existing tests: **4 passed**, with 18 dependency warnings. No Neo4j/vector/router/answer/API integration found in inspected source; installed dependencies alone do not establish implementation.
@@ -8,7 +16,7 @@ Latest studied lesson remains **Lesson 6 — Neo4j and Graph Persistence**. Exac
 
 **Migration checkpoint: 2026-12-09.** This is a documentation overlay, not a replacement for the project's existing code or README. Merge into your existing repository without overwriting existing project documentation blindly.
 
-## Resume here
+## Historical migration handoff
 - Last lesson studied: **Lesson 6 — Neo4j and Graph Persistence** (explicitly confirmed by learner). Exact stopping point within the lesson and completion/mastery are unknown.
 - Actual implementation checkpoint: not recovered; repository, tests and Git history were not available during migration. Unknown does not mean not started.
 - Original custom instructions: unavailable; `AGENTS.md` and `docs/LEARNING_FIRST_AGREEMENT.md` reconstruct the known preferences, not the original text.

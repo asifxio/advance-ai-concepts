@@ -1,0 +1,1 @@
+{"chunk_id": "chunk_781959de7426c444b738", "document_id": "doc_7a3038a8184f6c10", "extraction": {"entities": [{"id": "e1", "name": "model_rebuild()", "canonical_name": "model_rebuild", "entity_type": "Function", "description": "Method called to proactively build core schema for validation"}], "relationships": []}, "validation": {"is_valid": true, "errors": []}, "status": "valid"}

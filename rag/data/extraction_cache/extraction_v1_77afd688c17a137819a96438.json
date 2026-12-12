@@ -1,0 +1,1 @@
+{"chunk_id": "chunk_2dec3604af189d2d7766", "document_id": "doc_7a3038a8184f6c10", "extraction": {"entities": [{"id": "e1", "name": "Model classes", "canonical_name": "Model classes", "entity_type": "Class", "description": "Classes that possess methods and attributes in Pydantic"}], "relationships": []}, "validation": {"is_valid": true, "errors": []}}

@@ -1,0 +1,1 @@
+{"chunk_id": "chunk_c493f69bdb678b8e8cb7", "document_id": "doc_7a3038a8184f6c10", "extraction": {"entities": [{"id": "e1", "name": "types", "canonical_name": "types", "entity_type": "Module", "description": "Python types module"}], "relationships": []}, "validation": {"is_valid": true, "errors": []}, "status": "valid"}

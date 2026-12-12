@@ -22,18 +22,18 @@ def get_model_config() -> dict:
     }
 
 
-def create_extraction_model():
+def create_extraction_model(schema=ExtractionResult, *, max_retries: int = 2):
     """
     Create a configurable LangChain chat model
     with structured ExtractionResult output.
     """
     model = init_chat_model(
         temperature=0,
-        max_retries=2,
+        max_retries=max_retries,
     )
 
     structured_model = model.with_structured_output(
-        ExtractionResult,
+        schema,
         method="json_schema",
     )
 

@@ -1,5 +1,57 @@
 # Learning log — actual progress
 
+## Lesson 6 practical checkpoint - 2026-12-13
+
+**Neo4j and Graph Persistence.** Covered stable IDs, source provenance, `MERGE`, transactions, batch extraction, caching, and cross-document resolution. The learner identified request-per-minute exhaustion with one call per chunk and ran batched extraction successfully. The learner explained that extraction reads chunk files and creates extraction files, then supplied the zero-creation replay output from the corpus import.
+
+**Evidence of understanding.** The learner distinguished the data at each pipeline stage and executed a reproducible persistence check. Broader independent implementation has not been assessed.
+
+**Next.** Introduce embeddings and similarity for Phase 2 on a few original chunks, with the same chunk IDs. The next original lesson number remains unrecovered.
+
+## Phase 1 core acceptance - 2026-12-13
+
+Learner posted the corpus import and replay: replay processed 80 entities and 37 relationships and created zero entities, relationships or evidence. Mentor read-only checks matched all 80 corpus entity IDs, 37 typed relationships and endpoints, and 53 evidence records in Neo4j, and verified every stored quote against the original identified chunk using validator whitespace rules. Core Phase 1 deliverable verified with deterministic resolution. One invalid extraction was excluded; embedding-based matching and namespace refinement remain deferred. Phase 2 starts with embedding the original chunks while preserving their IDs.
+
+## Phase 1 corpus resolution - 2026-12-13
+
+Verified matching chunk coverage across all three extraction files and resolved the valid records into data/resolved/corpus.json. Output contains 80 entities, 37 relationships and 53 evidence items. Next: import into Neo4j, replay, and check provenance. No model calls or database writes.
+
+## Phase 1 first full document extracted - 2026-12-13
+
+Learner posted live batched run for doc_7a3038a8184f6c10: 57 processed, 56 valid, one invalid, zero failed or unprocessed. Saved JSONL confirms the invalid chunk was rejected for an unsupported model_dump_json quote. Other two documents each have one valid sample record. Next: finish their extraction, then resolve only valid records and report the exclusion. No agent model calls or database writes.
+
+## Phase 1 batched extraction - 2026-12-12
+
+Learner diagnosed request-per-minute exhaustion with one call per chunk. Grouping reduces request count while retaining per-chunk identity and provenance. Mentor implemented and verified offline; learner live batch still pending.
+
+## Phase 1 extraction cost sample - 2026-12-12
+
+Learner supplied one valid extraction from the third document and callback usage of 1,718 input and 328 output tokens on Gemini 3.5 Flash-Lite. Google Gemini Developer API Standard paid prices verified at $0.30 input and $2.50 output per 1M tokens (https://ai.google.dev/gemini-api/docs/pricing). Read-only cache audit: 2 matching entries for 84 chunks. One-sample projection for remaining calls is USD 0.1095, before variation and retries. Next: learner runs full extraction and checks counters before combined resolution and Neo4j replay. No agent model calls.
+
+## Phase 1 live cache and cross-document checkpoint - 2026-12-12
+
+Learner confirmed the repeated one-chunk extraction for a second document was a cache hit with no model call. Offline resolution of the saved extraction inputs to a temporary output yielded 5 entities, 1 relationships, and 1 evidence items. Next: capture input/output token usage on a representative small sample and estimate full extraction cost before bulk ingestion. No additional model calls or Neo4j writes performed in this check.
+
+## Phase 1 multi-file resolution - 2026-12-12
+
+Learner requested help placing the changes. Mentor implemented the multi-input runner with one resolver outside the file loop and verified that repeated evidence is deduplicated across inputs. Learner application not yet assessed. Continue with extraction cost plan.
+
+## Phase 1 extraction cache verified offline - 2026-12-12
+
+Learner implemented and wired extract_with_cache and stated understanding. Temporary-directory fake-extractor checks verified a cache hit on replay, fresh extraction for changed document hash or model, and no caching of invalid results. No paid calls made. Next Phase 1 exercise: run corpus-wide resolution on saved extraction JSONL files with one shared EntityResolver while preparing a representative cost sample before full extraction.
+
+## Phase 1 validation retry verified offline - 2026-12-12
+
+Learner added extract_with_validation_retry and wired it into the runner. Mock checks passed for valid, invalid-then-valid, and invalid-twice paths and verified call counts. The retry repeats the same prompt; feedback is a proposed improvement. Next learner task: reuse valid chunk results using a versioned cache key that reflects the document and extraction inputs. No paid calls made.
+
+## Phase 1 extraction retry exercise - 2026-12-12
+
+Reviewed extract_chunk and run_extraction. The current runner labels a validation failure invalid after the first result and reports exceptions separately. Teaching exercise: retry an invalid result once and keep the last validation result for inspection, preserving current exception handling. Explicitly excludes provider backoff and cache for this step. Next verify with a fake extractor, then add document-hash caching and estimate live run cost. No source changes or paid extraction.
+
+## Phase 1 graph importer - 2026-12-12
+
+Learner requested the full importer in the Python file. Mentor completed and verified the transaction-based batch importer. Learner application not yet assessed. Next build-along step is extraction retry and caching.
+
 ## Lesson 6 Python graph retrieval verified by learner - 2026-12-12
 
 Learner ran uv run python -m scripts.read_graph_evidence with Pydantic and posted the PROVIDES validation fact, a supporting quote, and chunk_13b0edab28c506932b42. This verifies the sample Python retrieval path for one known entity. Next exercise: render a deterministic cited answer and verify the existing empty-result path with an unknown entity before introducing LLM generation. No source edits in this turn.

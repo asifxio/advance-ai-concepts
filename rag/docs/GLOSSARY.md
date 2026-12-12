@@ -1,6 +1,15 @@
 # Glossary — reference only
 
-Definitions below are reference material, not proof these topics were learned. Actual learning evidence belongs in LEARNING_LOG. Neo4j and graph persistence are the only confirmed latest lesson title; individual subtopics not recovered.
+## Terms practiced in Phase 1 - 2026-12-13
+
+| Term | Project example |
+|---|---|
+| Batched extraction | A single model request contains several chunks. Each returned record is checked against its own source chunk. |
+| Cache hit | A valid extraction for the same document, chunk, and model configuration is loaded from disk without another model call. |
+| Shared chunk ID | The stable ID that identifies the original passage in graph evidence. Phase 2 vector records will reuse it. |
+| Corpus graph | The combined resolved entities, typed relationships, and supporting evidence from all three documents. |
+
+Definitions below are reference material, not proof these topics were learned. Actual learning evidence belongs in LEARNING_LOG. Lesson 6 practice and learner evidence are recorded in LEARNING_LOG.md.
 
 | Term | Working definition |
 |---|---|

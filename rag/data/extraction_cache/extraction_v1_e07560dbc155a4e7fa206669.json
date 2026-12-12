@@ -1,0 +1,1 @@
+{"chunk_id": "chunk_d3c7f9fff52c99e7fb67", "document_id": "doc_96a1dcdf94e2ec17", "extraction": {"entities": [{"id": "e1", "name": "Dependency Injection", "canonical_name": "Dependency Injection", "entity_type": "Concept", "description": "A hierarchical system for managing dependencies"}], "relationships": []}, "validation": {"is_valid": true, "errors": []}, "status": "valid"}

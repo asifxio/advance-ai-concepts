@@ -1,5 +1,53 @@
 # Implementation log
 
+## Reproducible Phase 1 acceptance summary - 2026-12-13
+
+- **Extraction:** Three original chunk JSONL files contained 84 records. Extraction produced 83 valid records and one rejected record with a quote that differed from the source Markdown.
+- **Resolution:** One resolver across the three extraction JSONL files generated `data/resolved/corpus.json`. It reduced 182 entity mentions to 80 entities and retained 37 typed edges with 53 quotes.
+- **Persistence:** The learner ran `uv run python -m scripts.import_sample_graph --input data/resolved/corpus.json` twice. Observed creations were 77 entities, 37 relationships, and 53 evidence nodes on the first run, then 0, 0, and 0 on replay. The database already contained sample data.
+- **Read-only verification:** Queried corpus IDs, compared typed edges and evidence properties against the JSON, and checked all 53 quotes against their original chunk text after whitespace normalization. These counts describe the corpus by ID. Database-wide counts were outside this check.
+- **Next:** Phase 2 vector index and retrieval baseline. Benchmark results are pending.
+
+## Phase 1 core acceptance - 2026-12-13
+
+Learner posted the corpus import and replay: replay processed 80 entities and 37 relationships and created zero entities, relationships or evidence. Mentor read-only checks matched all 80 corpus entity IDs, 37 typed relationships and endpoints, and 53 evidence records in Neo4j, and verified every stored quote against the original identified chunk using validator whitespace rules. Core Phase 1 deliverable verified with deterministic resolution. One invalid extraction was excluded; embedding-based matching and namespace refinement remain deferred. Phase 2 starts with embedding the original chunks while preserving their IDs.
+
+## Phase 1 corpus resolution - 2026-12-13
+
+Verified matching chunk coverage across all three extraction files and resolved the valid records into data/resolved/corpus.json. Output contains 80 entities, 37 relationships and 53 evidence items. Next: import into Neo4j, replay, and check provenance. No model calls or database writes.
+
+## Phase 1 first full document extracted - 2026-12-13
+
+Learner posted live batched run for doc_7a3038a8184f6c10: 57 processed, 56 valid, one invalid, zero failed or unprocessed. Saved JSONL confirms the invalid chunk was rejected for an unsupported model_dump_json quote. Other two documents each have one valid sample record. Next: finish their extraction, then resolve only valid records and report the exclusion. No agent model calls or database writes.
+
+## Phase 1 batched extraction - 2026-12-12
+
+Updated models/prompts wiring in src/extraction/entity_extractor.py and model_factory.py and grouped cache-aware execution in run_extraction.py. Fake-chain checks passed for grouped requests, out-of-order results, missing-result feedback retry, 429 checkpoint, resume and fully cached replay. Existing pytest suite: 4 passed, 18 warnings. No live model calls during verification.
+
+## Phase 1 extraction cost sample - 2026-12-12
+
+Learner supplied one valid extraction from the third document and callback usage of 1,718 input and 328 output tokens on Gemini 3.5 Flash-Lite. Google Gemini Developer API Standard paid prices verified at $0.30 input and $2.50 output per 1M tokens (https://ai.google.dev/gemini-api/docs/pricing). Read-only cache audit: 2 matching entries for 84 chunks. One-sample projection for remaining calls is USD 0.1095, before variation and retries. Next: learner runs full extraction and checks counters before combined resolution and Neo4j replay. No agent model calls.
+
+## Phase 1 live cache and cross-document checkpoint - 2026-12-12
+
+Learner confirmed the repeated one-chunk extraction for a second document was a cache hit with no model call. Offline resolution of the saved extraction inputs to a temporary output yielded 5 entities, 1 relationships, and 1 evidence items. Next: capture input/output token usage on a representative small sample and estimate full extraction cost before bulk ingestion. No additional model calls or Neo4j writes performed in this check.
+
+## Phase 1 multi-file resolution - 2026-12-12
+
+Updated src/extraction/run_resolution.py with multi-value --input and optional --output. Ran the CLI twice via the project venv with temporary outputs. Single-file output matched the saved graph; replay across two files doubled processed records from 2 to 4 yet produced identical entities, edge and evidence. git diff --check passed. No model or Neo4j calls.
+
+## Phase 1 extraction cache verified offline - 2026-12-12
+
+Learner implemented and wired extract_with_cache and stated understanding. Temporary-directory fake-extractor checks verified a cache hit on replay, fresh extraction for changed document hash or model, and no caching of invalid results. No paid calls made. Next Phase 1 exercise: run corpus-wide resolution on saved extraction JSONL files with one shared EntityResolver while preparing a representative cost sample before full extraction.
+
+## Phase 1 validation retry verified offline - 2026-12-12
+
+Learner added extract_with_validation_retry and wired it into the runner. Mock checks passed for valid, invalid-then-valid, and invalid-twice paths and verified call counts. The retry repeats the same prompt; feedback is a proposed improvement. Next learner task: reuse valid chunk results using a versioned cache key that reflects the document and extraction inputs. No paid calls made.
+
+## Phase 1 graph importer - 2026-12-12
+
+Completed scripts/import_sample_graph.py with optional --input, batched writes, dynamic validated edge types and evidence, and one transaction per graph. Two live sample runs via the project venv processed 4 entities and 1 edge each and created zero nodes, edges or evidence. A synthetic rollback-only exercise wrote PROVIDES and USES, replayed both without duplicates, then verified exercise data was absent after rollback.
+
 ## Phase 1 completion target - 2026-12-12
 
 Learner wants to finish Phase 1 today through the build-along. Verified 84 saved chunks across three documents and two saved extraction records from one document. Read-only Neo4j query found four Entity nodes and one Evidence node. EXPLAIN verified support for parameterized relationship types. Current importer selects only the first edge and hardcodes PROVIDES. Next learner exercise: import every resolved edge with its declared type and verify replay. Remaining Phase 1 gates include multi-document resolution and persistence, extraction retry/cache/cost checks, and end-to-end acceptance. No source changes or live extraction in this checkpoint.
