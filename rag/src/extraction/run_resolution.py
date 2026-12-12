@@ -15,15 +15,26 @@ def main():
     parser.add_argument(
         "--input",
         required=True,
-        help="Path to extraction JSONL file",
+        nargs="+",
+        help="One or more extraction JSONL files",
+    )
+
+    parser.add_argument(
+        "--output",
+        type=Path,
+        help="Output graph JSON path. Defaults to the input stem or corpus.json.",
     )
 
     args = parser.parse_args()
-
-    input_path = Path(args.input)
-
-    if not input_path.is_absolute():
-        input_path = PROJECT_ROOT / input_path
+    input_paths = [PROJECT_ROOT / Path(value) for value in args.input]
+    output_name = f"{input_paths[0].stem}.json" if len(input_paths) == 1 else "corpus.json"
+    output_path = (
+        PROJECT_ROOT / args.output
+        if args.output is not None
+        else PROJECT_ROOT / "data" / "resolved" / output_name
+    )
+    if output_path.resolve() in {path.resolve() for path in input_paths}:
+        parser.error("--output must be different from the input files")
 
     resolver = EntityResolver()
 
@@ -31,41 +42,41 @@ def main():
     valid_records = 0
     total_entity_mentions = 0
 
-    with input_path.open(
-        "r",
-        encoding="utf-8",
-    ) as file:
+    for input_path in input_paths:
+        with input_path.open(
+            "r",
+            encoding="utf-8",
+        ) as file:
 
-        for line in file:
+            for line in file:
 
-            if not line.strip():
-                continue
+                if not line.strip():
+                    continue
 
-            record = json.loads(line)
+                record = json.loads(line)
 
-            total_records += 1
+                total_records += 1
 
-            if record.get("status") != "valid":
-                continue
+                if record.get("status") != "valid":
+                    continue
 
-            valid_records += 1
+                valid_records += 1
 
-            total_entity_mentions += len(record["extraction"]["entities"])
+                total_entity_mentions += len(record["extraction"]["entities"])
 
-            document_id = record["document_id"]
+                document_id = record["document_id"]
 
-            metadata_path = PROJECT_ROOT / "data" / "processed" / f"{document_id}.json"
+                metadata_path = PROJECT_ROOT / "data" / "processed" / f"{document_id}.json"
 
-            metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+                metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
 
-            resolver.process_record(
-                record=record,
-                source_name=metadata["source_name"],
-            )
+                resolver.process_record(
+                    record=record,
+                    source_name=metadata["source_name"],
+                )
 
     graph = resolver.get_graph()
 
-    output_path = PROJECT_ROOT / "data" / "resolved" / f"{input_path.stem}.json"
 
     output_path.parent.mkdir(
         parents=True,
@@ -96,3 +107,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+"""
+uv run python -m src.extraction.run_resolution --input $files --output data/resolved/corpus.json
+"""

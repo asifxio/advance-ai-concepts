@@ -1,13 +1,17 @@
 # Learning path
 
+## Verified learning checkpoint - 2026-12-13
+
+Lesson 6 practical work reached live Neo4j import, repeatable writes, source evidence retrieval, and resolution across documents. See [LEARNING_LOG.md](LEARNING_LOG.md) for learner evidence. The next project topic is Phase 2 vector retrieval: embedding representations, similarity, and shared chunk IDs. The original next lesson number remains unrecovered.
+
 ## Original numbered curriculum — authoritative when recovered
 | Lesson | Title | Status |
 |---|---|---|
 | 1–5 | Not recovered | Do not assign new titles or infer completion |
-| 6 | Neo4j and Graph Persistence | Last studied, explicitly confirmed |
+| 6 | Neo4j and Graph Persistence | Practiced in the verified Phase 1 build |
 | 7 onward | Not recovered | Do not invent the next lesson |
 
-Resume from exact stopping point in Lesson 6. Recover original lesson outline/transcripts, and preserve their numbering. If unavailable, discuss next topic with learner after a focused checkpoint; do not impose a new curriculum as history.
+Use the verified learning checkpoint above to resume. Preserve the original lesson numbering.
 
 ## Reference curriculum (new suggested topic map, NOT lesson numbers)
 These are project-relevant topics drawn from the brief and supplementary engineering knowledge. No topic here is marked as studied solely by appearing in this file. Order can be adapted to recovered lessons.

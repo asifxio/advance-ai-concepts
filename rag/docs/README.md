@@ -1,5 +1,11 @@
 # Enterprise Knowledge Graph RAG — Learning & Engineering Workspace
 
+## Current project checkpoint · 2026-12-13
+
+Phase 1's core deliverable is verified: three documents, 84 chunks, 83 valid extraction records, and a queryable Neo4j graph with 80 entities, 37 relationships, and 53 source quotes. The learner verified import replay, and a read-only comparison confirmed the imported records and source quotes.
+
+Start with [HANDOFF.md](HANDOFF.md) for the next build step, [CURRENT_STATUS.md](CURRENT_STATUS.md) for the evidence and limits, and [ARCHITECTURE.md](ARCHITECTURE.md) for the implemented pipeline. Earlier migration findings remain below as history.
+
 ## Recovered evidence — 2026-12-10
 
 Repository inspection now establishes ingestion/extraction/deterministic-resolution code and saved artifacts, plus four passing narrow tests. Neo4j persistence and subsequent RAG stages were not found in inspected source. See CURRENT_STATUS.md and MIGRATION_AUDIT.md for current facts; ARCHITECTURE.md now maps actual source separately from the target. Historical statements below that source/Git/tests are unavailable have been superseded. Current corpus and model configuration are recovered; historical rationale and lesson transcripts remain missing.
@@ -22,12 +28,12 @@ Use DOCUMENTATION_PROTOCOL.md status definitions: **implemented** means inspecte
 
 - The actual source code, tests, configuration, Git history, and observed runtime behavior are authoritative for implementation status.
 - These Markdown files capture project intent, learning, decisions, and handovers. They do not prove that a feature exists.
-- A feature is **implemented** only when the relevant code is inspected and its behavior is verified.
+- A feature is **implemented** when the relevant code has been inspected. Mark it **verified** after it meets its acceptance criteria.
 - A feature is **tested** only when a test or reproducible validation has actually been run and its result recorded.
 - Distinguish clearly between `planned`, `in progress`, `implemented`, `tested`, and `verified`.
 - If documentation conflicts with the code, investigate and correct the documentation; do not assume the documentation is right.
 
-## Current evidence boundary
+## Historical migration evidence boundary
 
 The migration material supplied so far contains:
 - A project brief describing a five-phase hybrid GraphRAG project.

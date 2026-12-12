@@ -1,0 +1,1 @@
+{"chunk_id": "chunk_c33a5325707c7b4d0813", "document_id": "doc_96a1dcdf94e2ec17", "extraction": {"entities": [{"id": "e1", "name": "FastAPI", "canonical_name": "FastAPI", "entity_type": "Framework", "description": "FastAPI framework"}], "relationships": []}, "validation": {"is_valid": true, "errors": []}, "status": "valid"}

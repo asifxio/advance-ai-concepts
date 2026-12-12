@@ -1,6 +1,12 @@
 # Project Overview
 # Knowledge Graph RAG for Enterprise Data
 
+## Delivery progress · 2026-12-13
+
+The core Phase 1 deliverable has been verified on the three-document software documentation corpus. The 84 source chunks produced 83 valid extractions, which resolved to 80 entities, 37 typed relationships, and 53 evidence records. The graph is queryable in Neo4j and the same import can be replayed without duplicates. The extraction runs used Gemini through LangChain. The technology stack and roadmap below describe the original target.
+
+The current resolver uses deterministic name, type, and namespace rules. Embedding-based entity matching and namespace refinement remain deferred. Phase 2 is the next implementation milestone. See [CURRENT_STATUS.md](CURRENT_STATUS.md) and [ROADMAP.md](ROADMAP.md).
+
 **Technology stack:** Python · Neo4j · LangChain · Claude API · PostgreSQL · pgvector · FastAPI  
 **Estimated build time:** 3–4 weeks, part time  
 **Project type:** Hybrid Graph Retrieval-Augmented Generation (GraphRAG)

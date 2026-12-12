@@ -1,0 +1,1 @@
+{"chunk_id": "chunk_b2b5cce3dbf53d3e4471", "document_id": "doc_7a3038a8184f6c10", "extraction": {"entities": [{"id": "e1", "name": "BaseModel", "canonical_name": "BaseModel", "entity_type": "Class", "description": "Base class for Pydantic models"}], "relationships": []}, "validation": {"is_valid": true, "errors": []}, "status": "valid"}
