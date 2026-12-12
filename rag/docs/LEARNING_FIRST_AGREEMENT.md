@@ -1,5 +1,9 @@
 # Learning-first agreement
 
+## Build-along checkpoint - 2026-12-12
+
+Learner clarified that the goal is to learn by building the GraphRAG project together. Each implementation step should explain the purpose, provide a concrete task the learner can run, and review their code and output. Lesson 6 resumes with a learner-run Python script that loads the existing ResolvedGraph JSON and writes one real entity using parameterized Cypher. Learner execution pending. The earlier rollback exercise was mentor-run only.
+
 Reconstructed from the learner's explicit project goal and the supplied migration discussion. Original custom instructions are unavailable; this is not a verbatim recovery.
 
 ## Role

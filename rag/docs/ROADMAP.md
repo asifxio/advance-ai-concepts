@@ -1,5 +1,9 @@
 # Roadmap
 
+## Phase 1 completion target - 2026-12-12
+
+Learner wants to finish Phase 1 today through the build-along. Verified 84 saved chunks across three documents and two saved extraction records from one document. Read-only Neo4j query found four Entity nodes and one Evidence node. EXPLAIN verified support for parameterized relationship types. Current importer selects only the first edge and hardcodes PROVIDES. Next learner exercise: import every resolved edge with its declared type and verify replay. Remaining Phase 1 gates include multi-document resolution and persistence, extraction retry/cache/cost checks, and end-to-end acceptance. No source changes or live extraction in this checkpoint.
+
 ## Recovered implementation position — 2026-12-10
 
 This supersedes historical all-unknown status below. Lesson position remains Lesson 6; phases do not map to lesson numbers.
