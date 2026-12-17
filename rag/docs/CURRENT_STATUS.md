@@ -7,9 +7,11 @@
 | Corpus and extraction | Verified for this run | Three documents, 84 chunks processed, 83 valid, one excluded for a quote that failed validation |
 | Resolution and graph import | Core Phase 1 verified | 80 entities, 37 typed relationships, 53 evidence records. The learner's replay created zero new entities, edges, or evidence nodes |
 | Source traceability | Verified | Read-only checks matched corpus IDs and typed endpoints in Neo4j and all 53 stored quotes to the source chunks under whitespace normalization |
-| Vector retrieval | Next phase | Phase 2 has not started. The embedding model, dimension, pgvector schema and retrieval measurements remain to be established |
+| Vector retrieval | One passage embedding verified | Learner reported a live 768-dimensional `gemini-embedding-001` embedding for `chunk_386246ac5358b86f793f`. Compose defines Neo4j only. PostgreSQL runtime, schema and retrieval measurements remain pending |
 
 Lesson 6 practical work has covered Neo4j persistence, evidence, replay, and basic graph retrieval. The learner demonstrated understanding of the file handoffs and supplied the import verification. Broader mastery has not been assessed. Deferred graph work includes embedding-based matching and improving namespace resolution. See [HANDOFF.md](HANDOFF.md) for the next teaching step. Earlier dated checkpoints below are historical.
+
+The learner also verified file-level provenance and reported a higher cosine score for the related question (0.7165) than for the unrelated question (0.4550). The proposed PostgreSQL Compose definition passed offline validation. Docker engine access from the mentor session was denied. Learner startup and database checks are pending.
 
 ## Phase 1 core acceptance - 2026-12-13
 

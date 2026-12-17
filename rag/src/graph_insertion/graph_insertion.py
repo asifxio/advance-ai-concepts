@@ -111,5 +111,5 @@ if __name__ == "__main__":
     main()
 
 """
-uv run python -m scripts.import_sample_graph --input data/resolved/corpus.json
+uv run python -m src.graph_insertion.graph_insertion --input data/resolved/corpus.json
 """

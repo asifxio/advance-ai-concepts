@@ -1,5 +1,27 @@
 # Implementation log
 
+## Live cosine probe and PostgreSQL preflight - 2026-12-13
+
+Learner ran `uv run python -m scripts.inspect_embedding` and reported cosine similarity 0.7165 for the Pydantic question and 0.4550 for the sourdough question. The rerun printed the same chunk ID and dimension with slightly different preview values. Docker Compose v2.39.2-desktop.1 parsed the proposed service and volume via `config --services` and `config --volumes` using a placeholder password. `docker info` was denied access to the Docker Desktop Linux engine pipe. PostgreSQL startup and database queries remain unverified. No source or Compose edits made by the mentor.
+
+## First live passage embedding verified by learner - 2026-12-13
+
+Learner reported `chunk_386246ac5358b86f793f`, 1708 passage characters, dimension 768, and preview values `[-0.015890105, -0.0022831408, 0.015038715, -0.050235104, 0.0023763515]`. Inspected the learner's `scripts/inspect_embedding.py`, which reads the original JSONL and requests `gemini-embedding-001` with `RETRIEVAL_DOCUMENT`. Next: compare one related and one unrelated query with cosine similarity. No additional mentor API calls or source edits.
+
+## Phase 2 sample embedding probe - 2026-12-13
+
+Verified the one-passage Python exercise with the repository virtual environment and a stubbed `embed_documents` method. It found the expected 1708-character passage and passed the full text, `RETRIEVAL_DOCUMENT`, and `output_dimensionality=768` to the client method. It printed the expected ID and the 768-element stub result. This check made no API call or database write. Live provider output is pending.
+
+## Phase 2 learner provenance lookup - 2026-12-13
+
+Learner reproduced the read-only PowerShell lookup of relationship `rel_6a91069b408750b735e1ddd8` in the saved corpus and its evidence in the original JSONL. Reported matching IDs (`chunk_386246ac5358b86f793f`), exact quote membership (`True`), and a saved passage length of 1708 characters. This verifies file-level provenance for the sample. Vector retrieval and cross-store validation remain pending.
+
+## Phase 2 repository preflight - 2026-12-13
+
+- `docker-compose.yml` declares only Neo4j. `pyproject.toml` declares `psycopg[binary]` and `pgvector`. Source, script and test inspection found no vector ingestion or retrieval implementation.
+- A read-only PowerShell JSONL check found 57, 16 and 11 chunks in the three files, with 84 unique IDs. Reading `data/resolved/corpus.json` and the matching chunk file found the exact evidence quote for `Pydantic USES pydantic-core` in `chunk_386246ac5358b86f793f`, a passage with `char_count` 1708.
+- No source changes, database calls or embedding requests during this check. Next: review the learner's provenance lookup, then verify the dimension of a real sample embedding.
+
 ## Reproducible Phase 1 acceptance summary - 2026-12-13
 
 - **Extraction:** Three original chunk JSONL files contained 84 records. Extraction produced 83 valid records and one rejected record with a quote that differed from the source Markdown.

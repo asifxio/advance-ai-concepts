@@ -2,11 +2,13 @@
 
 ## Resume here - 2026-12-13
 
+**Next exercise.** The learner verified cosine scores of 0.7165 for the Pydantic question and 0.4550 for the unrelated question against one passage. Add and start the proposed PostgreSQL 16/pgvector Compose service locally, then confirm `vector` is available in the `rag` database. The mentor's Docker Desktop engine access was denied. The proposed Compose definition parsed successfully offline. Extension activation and schema creation follow in a separate step.
+
 **Build checkpoint.** The core Phase 1 corpus is already imported into Neo4j. The learner reran the import and reported zero creations. The read-only check confirmed 80 entities, 37 relationships, and 53 evidence records against the graph JSON and original source chunks.
 
-**Teaching checkpoint.** The learner can distinguish chunk inputs, extraction JSONL outputs, resolved graph JSON, and Neo4j persistence. Continue with the Phase 2 introduction to embeddings, similarity, and shared chunk IDs. Preserve the existing lesson numbering. The original next lesson number has not been recovered.
+**Teaching checkpoint.** The Phase 2 introduction traces `Pydantic USES pydantic-core` to `chunk_386246ac5358b86f793f` and maps that passage to a future vector row. Lesson 6 remains the last confirmed numbered lesson.
 
-**First exercise.** Choose a small set of existing chunks, inspect their IDs, and map each to the fields needed for a vector record. Discuss the embedding model and vector dimension before indexing. See [ROADMAP.md](ROADMAP.md) for Phase 2 acceptance criteria. One rejected extraction and deferred resolver improvements are documented Phase 1 limitations.
+**First exercise verified.** Learner ran the PowerShell lookup and reported matching IDs, `QuoteInPassage = True`, and `PassageCharacters = 1708`. Walkthrough covers the lookup from the saved graph fact through its evidence to the JSONL record. PostgreSQL setup, schema, retrieval, and evaluation are pending. See [ROADMAP.md](ROADMAP.md) for Phase 2 acceptance criteria.
 
 ## Phase 1 core acceptance - 2026-12-13
 
