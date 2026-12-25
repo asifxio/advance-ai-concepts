@@ -1,5 +1,12 @@
 # Glossary — reference only
 
+## Terms introduced in Phase 2 - 2026-12-17
+
+| Term | Project example |
+|---|---|
+| PostgreSQL extension | Database-installed feature package that adds types and functions. The `vector` extension must be enabled in database `rag` before using its vector type. Availability in PostgreSQL does not mean it is installed in that database. |
+| `vector(n)` | pgvector type whose value has `n` numeric components; `vector(3)` is a small type check, while the recorded embedding trial uses 768 dimensions. |
+
 ## Terms introduced in Phase 2 - 2026-12-13
 
 | Term | Project example |

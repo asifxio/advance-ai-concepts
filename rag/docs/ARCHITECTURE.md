@@ -1,16 +1,18 @@
 # Architecture
 
-## Implemented pipeline · 2026-12-13
+## Current actual architecture · 2026-12-17
 
 | Stage | Entry point or artifact | Output |
 |---|---|---|
 | Chunking | `data/chunks/doc_*.jsonl` | 84 chunks across three documents, each with a stable chunk ID |
 | Extraction | `src.extraction.run_extraction` | One JSONL per document in `data/extractions/`. Up to six uncached chunks per request by default. Per-chunk validation, cache, and one grouped validation retry |
 | Resolution | `src.extraction.run_resolution` | One shared deterministic resolver combines the valid records into `data/resolved/corpus.json` |
-| Persistence | `scripts.import_sample_graph` | Typed Neo4j edges, entity nodes, and separate evidence nodes linked by relationship ID, all written in one transaction per graph |
-| Sample lookup | `scripts.read_graph_evidence` | A parameterized Python lookup for outgoing `PROVIDES` edges and their source quotes |
+| Persistence | `src/graph_insertion/graph_insertion.py` (`write_graph`, `main`) | Loads a `ResolvedGraph`; writes entity nodes, typed relationships, and evidence nodes in one Neo4j transaction |
+| Sample lookup | `scripts/read_graph_evidence.py` | Parameterized read query for outgoing `PROVIDES` edges and source quotes |
+| Embedding experiment | `scripts/inspect_embedding.py` | Reads one saved chunk, requests a 768-dimensional Gemini passage embedding, and compares two query embeddings; does not persist vectors |
+| PostgreSQL | `docker-compose.yml`; read-only connectivity noted in `IMPLEMENTATION_LOG.md` | PostgreSQL 16/pgvector 1.0.0 service is configured; `vector` was available but not installed in `rag` at the last recorded query. No application schema or ingestion/retrieval implementation is documented |
 
-All 80 corpus entity IDs, 37 typed edges and 53 quotes were verified against Neo4j. Each corpus quote matched its original chunk under the validator's whitespace rules. The pgvector path, routing, grounded answer generation, API, and evaluation remain target architecture. The original chunk ID is the planned join between graph evidence and vector search.
+The recorded Phase 1 acceptance check matched all 80 corpus entity IDs, 37 typed edges and 53 quotes against Neo4j and source chunks. The original chunk ID is the intended join between graph evidence and vector rows. PostgreSQL connectivity and a single passage/query embedding experiment are recorded, but a persisted vector path, routing, grounded answer generation, API, and evaluation remain unimplemented.
 
 ## Phase 1 batched extraction - 2026-12-12
 
@@ -20,11 +22,11 @@ Extraction CLI groups uncached chunks from one document in one structured invoca
 
 run_resolution.main now accepts one or more extraction JSONL files, applies one in-memory EntityResolver across all inputs, and writes one ResolvedGraph JSON. Default output retains the input stem for one file and uses corpus.json for multiple files.
 
-## Phase 1 graph importer - 2026-12-12
+## Historical Phase 1 graph importer note - 2026-12-12
 
-The Neo4j importer in scripts/import_sample_graph.py takes ResolvedGraph JSON and writes entities (including canonical names and aliases), typed relationships and evidence nodes in one transaction. Evidence nodes reference the matching relationship ID. Python evidence retrieval is verified for the saved sample.
+At that checkpoint the importer was described as `scripts/import_sample_graph.py`. The current source is `src/graph_insertion/graph_insertion.py`; use the current actual architecture table above for live paths.
 
-## Actual inspected architecture — 2026-12-10
+## Historical inspected architecture — 2026-12-10
 
 This section supersedes the historical unrecovered statement below; target remains separate.
 
@@ -43,7 +45,7 @@ Current provider config: Google GenAI / gemini-3.5-flash-lite, configurable thro
 
 Important boundaries: extraction validators check quotation membership, not semantic entailment; resolver skips non-valid records and self-loops after merge, aggregates directed edges and evidence, and derives identity from normalized mention name. Namespace source heuristic is imperfect; corpus-wide integration and database constraints are pending. A JSON graph is not Neo4j persistence.
 
-## Actual architecture — not recovered
+## Historical migration architecture — not recovered at that time
 No project code, schema, config, Git or runtime evidence was available at migration. Do not treat the diagram below as implemented. During repository inspection, populate a component map with exact files/symbols, dependencies/versions, input/output contracts, execution flow, persistence schemas, tests and differences from target.
 
 ## Target architecture from original brief

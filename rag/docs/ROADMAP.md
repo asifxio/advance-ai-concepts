@@ -1,5 +1,11 @@
 # Roadmap
 
+## Current checkpoint - 2026-12-17
+
+Phase 1 graph ingestion, replay, and evidence provenance are documented as accepted. Phase 2 is the active milestone. PostgreSQL connectivity to database `rag` succeeded; pgvector 1.0.0 was available but not installed in the database at the last recorded check. A one-passage embedding and two-query cosine comparison have been reported. Persistent vector schema, corpus ingestion, retrieval, and retrieval evaluation remain outstanding.
+
+**Immediate next action:** review the learner's pending `CREATE EXTENSION vector` and `vector(3)` check output. Then agree the table contract using original chunk IDs before implementing persistence. Preserve the existing 768-dimensional sample configuration as a trial; do not treat it as a corpus-wide decision. See [HANDOFF.md](HANDOFF.md) for learning continuity and exact evidence.
+
 ## Next milestone - Phase 2
 
 **Phase 1 core deliverable verified on 2026-12-13.** Replay created no duplicates across the corpus. Verified quote provenance connects 53 evidence records to original chunks. Use the existing deterministic resolver for this baseline and track embedding-based matching and namespace refinement separately.
@@ -8,7 +14,7 @@
 2. Store the original chunk ID, the embedding, and available source metadata in PostgreSQL with pgvector.
 3. Build a semantic retrieval query. Validate shared IDs, then evaluate HNSW retrieval on a labeled set using Recall@k before adding routing.
 
-Phase 2 implementation and retrieval metrics are pending. Earlier roadmap entries below are historical.
+The immediate extension/type check above precedes these milestones. Phase 2 implementation and retrieval metrics are pending. Earlier roadmap entries below are historical.
 
 ## Phase 1 core acceptance - 2026-12-13
 

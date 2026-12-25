@@ -1,10 +1,12 @@
 # Enterprise Knowledge Graph RAG — migration guide
 
-## Current project checkpoint · 2026-12-13
+## Current project checkpoint · 2026-12-17
 
 The core Phase 1 graph pipeline is verified on three documents. Extraction processed **84 chunks** and accepted **83 records**. The resulting Neo4j corpus contains **80 entities, 37 typed relationships, and 53 supporting quotes**. Importing the same corpus again created zero new graph records.
 
-**Next:** Phase 2, semantic retrieval with PostgreSQL and pgvector. Use the original chunks and preserve their chunk IDs. See the [handoff](docs/HANDOFF.md), [current status](docs/CURRENT_STATUS.md), and [roadmap](docs/ROADMAP.md).
+Phase 2 is in progress. PostgreSQL connectivity to `rag` succeeded and pgvector 1.0.0 is available, but the latest recorded query showed it was not activated in the database. A single-passage embedding and similarity exercise has been reported; vector schema, corpus ingestion, retrieval, and evaluation are still pending.
+
+**Next:** review the learner's pending DBeaver output for extension activation and a `vector(3)` cast. Preserve original chunk IDs when defining the vector row contract. See the [handoff](docs/HANDOFF.md), [current status](docs/CURRENT_STATUS.md), and [roadmap](docs/ROADMAP.md).
 
 The migration notes below are historical.
 

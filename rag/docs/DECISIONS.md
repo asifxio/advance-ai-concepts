@@ -10,7 +10,7 @@ Learner verified the requested 768 dimensions on one passage. Cosine similarity 
 
 ## Proposed local PostgreSQL setup - 2026-12-13
 
-Use `pgvector/pgvector:1.0.0-pg16` in the existing Compose project for the build-along. It bundles pgvector with PostgreSQL and pins both versions. Use a localhost port and a named volume alongside the existing Neo4j service. A plain PostgreSQL image would require a separate pgvector installation. Offline Compose parsing passed. Adoption and runtime verification are pending.
+Use `pgvector/pgvector:1.0.0-pg16` in the existing Compose project for the build-along. It bundles pgvector with PostgreSQL and pins both versions. Use a localhost port and a named volume alongside the existing Neo4j service. A plain PostgreSQL image would require a separate pgvector installation. Compose parsing and PostgreSQL connectivity were later recorded as successful. The database reported pgvector 1.0.0 available but not installed; extension activation and the durable schema remain pending. This records the observed setup, not final adoption of vector schema/index choices.
 
 ## Phase 1 baseline and Phase 2 identity contract - 2026-12-13
 

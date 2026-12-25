@@ -7,9 +7,11 @@ The core Phase 1 deliverable has been verified on the three-document software do
 
 The current resolver uses deterministic name, type, and namespace rules. Embedding-based entity matching and namespace refinement remain deferred. Phase 2 is the next implementation milestone. See [CURRENT_STATUS.md](CURRENT_STATUS.md) and [ROADMAP.md](ROADMAP.md).
 
-**Technology stack:** Python · Neo4j · LangChain · Claude API · PostgreSQL · pgvector · FastAPI  
+**Original target stack:** Python · Neo4j · LangChain · Claude API · PostgreSQL · pgvector · FastAPI
 **Estimated build time:** 3–4 weeks, part time  
 **Project type:** Hybrid Graph Retrieval-Augmented Generation (GraphRAG)
+
+**Current implementation orientation:** Python 3.14+ with `uv`; LangChain configured for Google GenAI/Gemini; Neo4j graph persistence; PostgreSQL/pgvector setup and a single-passage embedding exercise. The target Claude API and complete vector/RAG/API pipeline are not the current implemented stack. See [ARCHITECTURE.md](ARCHITECTURE.md) and [CURRENT_STATUS.md](CURRENT_STATUS.md) for current evidence.
 
 ---
 

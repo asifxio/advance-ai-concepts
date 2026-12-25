@@ -1,14 +1,14 @@
 # Enterprise Knowledge Graph RAG — Learning & Engineering Workspace
 
-## Current project checkpoint · 2026-12-13
+## Current project checkpoint · 2026-12-17
 
-Phase 1's core deliverable is verified: three documents, 84 chunks, 83 valid extraction records, and a queryable Neo4j graph with 80 entities, 37 relationships, and 53 source quotes. The learner verified import replay, and a read-only comparison confirmed the imported records and source quotes.
+Phase 1's core deliverable is recorded as verified: three documents, 84 chunks, 83 valid extraction records, and a queryable Neo4j graph with 80 entities, 37 relationships, and 53 source quotes. Phase 2 has a recorded PostgreSQL connection and one-passage embedding exercise. pgvector is available but was not yet activated in database `rag` at the last query; schema, corpus ingestion, retrieval, and evaluation remain pending.
 
-Start with [HANDOFF.md](HANDOFF.md) for the next build step, [CURRENT_STATUS.md](CURRENT_STATUS.md) for the evidence and limits, and [ARCHITECTURE.md](ARCHITECTURE.md) for the implemented pipeline. Earlier migration findings remain below as history.
+Start with [HANDOFF.md](HANDOFF.md) for the next build step, [CURRENT_STATUS.md](CURRENT_STATUS.md) for evidence and limits, and [ARCHITECTURE.md](ARCHITECTURE.md) for the current source map. Earlier migration findings remain below as history.
 
-## Recovered evidence — 2026-12-10
+## Historical repository recovery — 2026-12-10
 
-Repository inspection now establishes ingestion/extraction/deterministic-resolution code and saved artifacts, plus four passing narrow tests. Neo4j persistence and subsequent RAG stages were not found in inspected source. See CURRENT_STATUS.md and MIGRATION_AUDIT.md for current facts; ARCHITECTURE.md now maps actual source separately from the target. Historical statements below that source/Git/tests are unavailable have been superseded. Current corpus and model configuration are recovered; historical rationale and lesson transcripts remain missing.
+This checkpoint preceded later graph writer and database work. The then-current claim that Neo4j persistence was absent has since been superseded. See CURRENT_STATUS.md and HANDOFF.md for current facts; ARCHITECTURE.md maps current source separately from target. Historical rationale and lesson transcripts remain unrecovered.
 
 Use DOCUMENTATION_PROTOCOL.md status definitions: **implemented** means inspected code, **tested** means actual execution, and **verified** means acceptance criteria met. The older sentence below requiring verified behavior for the word implemented is superseded by this distinction.
 
@@ -35,6 +35,8 @@ Use DOCUMENTATION_PROTOCOL.md status definitions: **implemented** means inspecte
 
 ## Historical migration evidence boundary
 
+The statements in this section describe what the migration package had recovered at that time; they are not the current implementation inventory. The later repository recovery and Phase 1/Phase 2 evidence above supersede the claims that source, tests, and implementation status were unavailable.
+
 The migration material supplied so far contains:
 - A project brief describing a five-phase hybrid GraphRAG project.
 - A discussion defining a learning-first ChatGPT Work workflow.
@@ -52,7 +54,7 @@ A FastAPI service that answers questions using a hybrid retrieval system:
 - Grounded answer generation with validated citations.
 - An evaluation comparing the hybrid system against a vector-only baseline across question complexity.
 
-The exact corpus, ontology, models, versions, deployment approach, and implementation choices remain decisions to make and document.
+The corpus and current implementation choices are documented in the repository. Remaining design choices include the production vector schema/index, retrieval approach, routing, answer/citation contract, deployment, and evaluation methodology. Keep these target requirements separate from implemented behavior.
 
 ## Suggested repository structure
 

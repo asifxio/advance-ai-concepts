@@ -1,8 +1,21 @@
 # Handoff — resume existing project
 
-## Resume here - 2026-12-17
+## Current resume snapshot - 2026-12-17
 
-Learner reported completing DBeaver setup. A read-only psycopg connection succeeded against `rag` at `127.0.0.1:5432` and showed pgvector 1.0.0 available with `installed_version` NULL. Next exercise: enable `vector` from DBeaver and verify the SQL vector type with a three-value example. Learner SQL output is pending.
+### Next concrete action
+Review the learner's pending DBeaver SQL output for `CREATE EXTENSION vector` and a three-value `vector(3)` cast. The last confirmed read-only query connected to PostgreSQL database `rag` at `127.0.0.1:5432` and found pgvector 1.0.0 available with `installed_version` NULL. Do not assume extension activation succeeded until its output is supplied. After confirming the type, continue the Phase 2 build-along by discussing the chunk table contract before creating a schema or bulk-loading embeddings.
+
+### Learning resume point
+The last confirmed numbered lesson remains **Lesson 6 — Neo4j and Graph Persistence**. The learner later practiced Phase 2 embedding/provenance/similarity topics; the latest entry is [LEARNING_LOG.md](LEARNING_LOG.md), “Phase 2 pgvector activation exercise - 2026-12-17.” Extension activation and the `vector(3)` check were introduced, but results and understanding are not yet assessed. Do not invent a Lesson 7 number or infer mastery.
+
+### Engineering checkpoint
+- Phase 1 graph acceptance is documented as verified: 84 chunks, 83 valid extraction records, 80 entities, 37 typed relationships, and 53 evidence records; replay created no duplicates and quote provenance was checked.
+- The graph writer is `src/graph_insertion/graph_insertion.py` (`write_graph` / `main`); it loads a `ResolvedGraph`, writes entities, typed relationships, and evidence in one Neo4j transaction. The old importer path under `scripts/` is historical documentation and is not the current source path.
+- Phase 2 has one reported 768-dimensional passage embedding and one-passage cosine comparison. PostgreSQL connectivity is documented; vector extension activation, persistent schema, corpus embedding ingestion, retrieval, and evaluation remain pending.
+- Current Compose declares local Neo4j and PostgreSQL/pgvector services. Do not print or expose `.env` values. Check actual service/runtime state before relying on it.
+
+### Session workflow
+Read `AGENTS.md`, this snapshot, `CURRENT_STATUS.md`, the relevant decision, and the actual source before the next task. Check `git status --short`. Teach and implement in small build-along steps; source edits still require explicit learner approval. Update only the current summaries and history files affected by the work, following `DOCUMENTATION_PROTOCOL.md`.
 
 ## Resume here - 2026-12-13
 
