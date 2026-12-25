@@ -1,5 +1,9 @@
 # Learning log — actual progress
 
+## Phase 2 pgvector activation exercise - 2026-12-17
+
+Learner reported completing DBeaver setup. Introduced database-level extension activation and a `vector(3)` cast to check the type before defining the 768-dimensional chunk schema. Exercise results and understanding remain unassessed. Next: review the vector cast output.
+
 ## Phase 2 similarity exercise verified by learner - 2026-12-13
 
 Learner ran the comparison and reported 0.7165 for the Pydantic question and 0.4550 for the unrelated question against the same source passage. Observed ordering matched the exercise prediction. One passage and two questions demonstrate the comparison mechanics. Retrieval across passages and learner interpretation remain unassessed. Next exercise: start PostgreSQL with the pgvector image and check extension availability.

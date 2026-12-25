@@ -1,5 +1,13 @@
 # Implementation log
 
+## PostgreSQL connectivity and pgvector availability - 2026-12-17
+
+After the learner reported completing DBeaver setup, a read-only psycopg query returned `('rag', 'vector', '1.0.0', None)` from `pg_available_extensions`. This confirms PostgreSQL connectivity and that the `vector` extension is available for activation in `rag`. Next: learner enables the extension and checks that SQL accepts the `vector` type.
+
+## PostgreSQL Compose setup and DBeaver installation attempt - 2026-12-17
+
+Learner reported completing Docker setup. Inspected `docker-compose.yml` and confirmed the `postgres` service uses `pgvector/pgvector:1.0.0-pg16`, exposes localhost port 5432, and uses the `postgres_data` volume. The session could not launch WinGet, and the official installer download failed DNS resolution. A credentialed read-only PostgreSQL connection timed out. Next: install and connect from Windows, then check extension availability.
+
 ## Live cosine probe and PostgreSQL preflight - 2026-12-13
 
 Learner ran `uv run python -m scripts.inspect_embedding` and reported cosine similarity 0.7165 for the Pydantic question and 0.4550 for the sourdough question. The rerun printed the same chunk ID and dimension with slightly different preview values. Docker Compose v2.39.2-desktop.1 parsed the proposed service and volume via `config --services` and `config --volumes` using a placeholder password. `docker info` was denied access to the Docker Desktop Linux engine pipe. PostgreSQL startup and database queries remain unverified. No source or Compose edits made by the mentor.

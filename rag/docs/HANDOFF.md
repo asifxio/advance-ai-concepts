@@ -1,5 +1,9 @@
 # Handoff — resume existing project
 
+## Resume here - 2026-12-17
+
+Learner reported completing DBeaver setup. A read-only psycopg connection succeeded against `rag` at `127.0.0.1:5432` and showed pgvector 1.0.0 available with `installed_version` NULL. Next exercise: enable `vector` from DBeaver and verify the SQL vector type with a three-value example. Learner SQL output is pending.
+
 ## Resume here - 2026-12-13
 
 **Next exercise.** The learner verified cosine scores of 0.7165 for the Pydantic question and 0.4550 for the unrelated question against one passage. Add and start the proposed PostgreSQL 16/pgvector Compose service locally, then confirm `vector` is available in the `rag` database. The mentor's Docker Desktop engine access was denied. The proposed Compose definition parsed successfully offline. Extension activation and schema creation follow in a separate step.
