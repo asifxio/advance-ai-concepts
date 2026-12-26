@@ -8,12 +8,12 @@
 | Resolution and graph import | Core Phase 1 verified | 80 entities, 37 typed relationships, 53 evidence records. The learner's replay created zero new entities, edges, or evidence nodes |
 | Source traceability | Verified | Read-only checks matched corpus IDs and typed endpoints in Neo4j and all 53 stored quotes to the source chunks under whitespace normalization |
 | Vector setup | Extension activation and type check verified by learner | Learner reported `CREATE EXTENSION IF NOT EXISTS vector`, a successful `[1,2,3]` cast to `vector(3)`, and `rag, vector, 1.0.0` from `pg_extension` |
-| Vector experiment | One passage and two query embeddings exercised | Learner reported a 768-dimensional `gemini-embedding-001` passage embedding for `chunk_386246ac5358b86f793f`; related/unrelated query cosine scores were 0.7165/0.4550. No persisted vector schema, corpus ingestion, retrieval pipeline, or retrieval benchmark is implemented/verified |
+| Vector experiment | Two passage PostgreSQL ranking verified by learner | Both queries ranked the expected passage first. Pydantic distances were 0.2835 and 0.4749. FastAPI distances were 0.2134 and 0.4525. Corpus ingestion and retrieval evaluation remain pending |
 | Later RAG stages | Planned | Routing, answer generation, citation validation, API endpoint, and hybrid-vs-vector evaluation remain future work |
 
 Learning continuity: Lesson 6 remains the last confirmed numbered lesson; subsequent Phase 2 learning is recorded without inventing a Lesson 7. The learner completed the pgvector activation/type check and selected storing chunk text with vectors. Understanding of the schema trade-offs remains to be assessed. See [HANDOFF.md](HANDOFF.md) for the exact next step. Earlier dated checkpoints below are historical.
 
-Phase 1's graph import and provenance acceptance remain verified as recorded below. The current graph writer is `src/graph_insertion/graph_insertion.py`; the exact code layout is summarized in [ARCHITECTURE.md](ARCHITECTURE.md). The vector content-storage design is accepted but not implemented. Deferred graph work includes embedding-based entity matching and namespace refinement.
+Phase 1's graph import and provenance acceptance remain verified as recorded below. The current graph writer is `src/graph_insertion/graph_insertion.py`; the exact code layout is summarized in [ARCHITECTURE.md](ARCHITECTURE.md). The approved table can hold content and embeddings together. The learner reported one stored chunk with 1708 characters, five entity IDs, and a 768-dimensional embedding. Deferred graph work includes embedding-based entity matching and namespace refinement.
 
 ## Phase 1 core acceptance - 2026-12-13
 

@@ -1,5 +1,21 @@
 # Implementation log
 
+## Phase 2 two passage ranking verified by learner
+
+The learner ran the PostgreSQL ranking exercise. The Pydantic question ranked the Pydantic passage first (cosine distance 0.2835 versus 0.4749). The FastAPI question ranked the FastAPI passage first (0.2134 versus 0.4525). Both matched the expected order. This verifies the reported two passage exercise. Corpus Recall@k and HNSW comparison remain pending.
+
+## Phase 2 two passage retrieval exercise
+
+Updated `scripts/inspect_embedding.py` to reuse existing trial embeddings, insert missing sample passages, and rank the Pydantic and FastAPI passages for two questions using PostgreSQL cosine distance. Existing pytest suite passed (4 tests). Offline checks exercised the missing sample insert, replay without a passage embedding call, and ranking parameters. Live provider and PostgreSQL results are pending.
+
+## Phase 2 first chunk insert and readback
+
+The learner confirmed `chunk_embeddings` was empty in `rag`, then reported reading back `chunk_386246ac5358b86f793f` with index 26, date 2024-04-01, 1708 characters, five entity IDs, 768 dimensions, and model `gemini-embedding-001`. The later passage export showed the expected Pydantic section and matched all five canonical entity IDs. Vector ranking remains pending.
+
+## Phase 2 chunk table creation reported by learner
+
+The learner reported running the agreed `CREATE TABLE chunk_embeddings` in `rag`. The table uses the original `chunk_id` as its primary key and stores chunk metadata, entity IDs, passage text, a `vector(768)` embedding, and its model name. The catalog and row count have not been independently checked. Next, inspect the schema and insert one real chunk.
+
 ## PostgreSQL pgvector activation verified - 2026-12-26
 
 Learner reported running `CREATE EXTENSION IF NOT EXISTS vector` in DBeaver. `CREATE EXTENSION` reported zero updated rows; a subsequent `vector(3)` cast returned `[1,2,3]`, and a query returned database `rag`, extension `vector`, version `1.0.0`. This is learner-provided runtime evidence that the extension is installed and the type works in `rag`. No application schema, table, or code was created. Next: design the table contract; learner prefers storing original chunk content beside its embedding.

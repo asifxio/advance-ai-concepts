@@ -10,7 +10,7 @@
 | Persistence | `src/graph_insertion/graph_insertion.py` (`write_graph`, `main`) | Loads a `ResolvedGraph`; writes entity nodes, typed relationships, and evidence nodes in one Neo4j transaction |
 | Sample lookup | `scripts/read_graph_evidence.py` | Parameterized read query for outgoing `PROVIDES` edges and source quotes |
 | Embedding experiment | `scripts/inspect_embedding.py` | Reads one saved chunk, requests a 768-dimensional Gemini passage embedding, and compares two query embeddings; does not persist vectors |
-| PostgreSQL | `docker-compose.yml`; setup evidence in `IMPLEMENTATION_LOG.md` | PostgreSQL 16/pgvector 1.0.0 is configured; learner verified the extension is installed in `rag` and accepted storing chunk content with embeddings. No application schema or ingestion/retrieval implementation is documented |
+| PostgreSQL | `docker-compose.yml`; setup evidence in `IMPLEMENTATION_LOG.md` | PostgreSQL 16/pgvector 1.0.0 is configured; learner verified the extension and reported creating `chunk_embeddings` in `rag`. The learner reported a successful first insert and readback. Corpus ingestion and retrieval implementation remain pending |
 
 The recorded Phase 1 acceptance check matched all 80 corpus entity IDs, 37 typed edges and 53 quotes against Neo4j and source chunks. The original chunk ID is the intended join between graph evidence and vector rows. PostgreSQL connectivity and extension activation plus a single passage/query embedding experiment are recorded, but a persisted vector path, routing, grounded answer generation, API, and evaluation remain unimplemented.
 

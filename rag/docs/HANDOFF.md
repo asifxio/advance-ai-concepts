@@ -3,7 +3,7 @@
 ## Current resume snapshot - 2026-12-26
 
 ### Next concrete action
-Continue Phase 2 by designing the chunk-table contract before creating a schema or bulk-loading embeddings. The learner reported successful extension activation, a `vector(3)` cast returning `[1,2,3]`, and installed extension `vector` version `1.0.0` in database `rag`. The learner chose to store original chunk content alongside its embedding; discuss row identity, metadata, model/version tracking, and update behavior next. No table or application code has been created.
+The learner ran `uv run python -m scripts.inspect_embedding` and both questions ranked the expected passage first. Next, design corpus ingestion and a small set of questions with labeled relevant chunk IDs. Use exact cosine search to establish a retrieval baseline before comparing HNSW.
 
 ### Learning resume point
 The last confirmed numbered lesson remains **Lesson 6 — Neo4j and Graph Persistence**. The learner later practiced Phase 2 embedding/provenance/similarity topics; the latest entry is [LEARNING_LOG.md](LEARNING_LOG.md). The pgvector activation/type-check exercise succeeded. The learner explained a design preference for storing content with vectors; schema trade-offs and independent understanding remain to be assessed. Do not invent a Lesson 7 number or infer mastery.
@@ -11,11 +11,11 @@ The last confirmed numbered lesson remains **Lesson 6 — Neo4j and Graph Persis
 ### Engineering checkpoint
 - Phase 1 graph acceptance is documented as verified: 84 chunks, 83 valid extraction records, 80 entities, 37 typed relationships, and 53 evidence records; replay created no duplicates and quote provenance was checked.
 - The graph writer is `src/graph_insertion/graph_insertion.py` (`write_graph` / `main`); it loads a `ResolvedGraph`, writes entities, typed relationships, and evidence in one Neo4j transaction. The old importer path under `scripts/` is historical documentation and is not the current source path.
-- Phase 2 has one reported 768-dimensional passage embedding, one-passage cosine comparison, and verified pgvector activation. Storing content with embeddings is an accepted target design. Persistent schema, corpus embedding ingestion, retrieval, and evaluation remain pending.
+- Phase 2 has one reported 768-dimensional passage embedding, one-passage cosine comparison, and verified pgvector activation. The learner reported creating `chunk_embeddings` in `rag`. The learner reported a successful first insert and readback. Corpus ingestion, retrieval, and evaluation remain pending.
 - Current Compose declares local Neo4j and PostgreSQL/pgvector services. Do not print or expose `.env` values. Check actual service/runtime state before relying on it.
 
 ### Session workflow
-Read `AGENTS.md`, this snapshot, `CURRENT_STATUS.md`, the relevant decision, and the actual source before the next task. Check `git status --short`. Teach and implement in small build-along steps; source edits still require explicit learner approval. Update only the current summaries and history files affected by the work, following `DOCUMENTATION_PROTOCOL.md`.
+Read `AGENTS.md`, this snapshot, `CURRENT_STATUS.md`, the relevant decision, and the actual source before the next task. Check `git status --short`. Implement agreed code changes directly and explain them in small learning steps. Update affected summaries and logs according to `DOCUMENTATION_PROTOCOL.md`.
 
 ## Resume here - 2026-12-13
 

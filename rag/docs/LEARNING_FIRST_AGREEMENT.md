@@ -24,6 +24,6 @@ Resume original lesson numbering. Last confirmed numbered lesson: Lesson 6 — N
 Every time a lesson is finished, update LEARNING_LOG.md with lesson number/title, concepts covered, practical exercises, understanding level/evidence, unresolved questions and precise next starting point. Capture paused lessons too. Sync CURRENT_STATUS and HANDOFF. Do not make the user repeat the reminder.
 
 ## Collaboration and safety
-Default inspect/explain/guide; source edits only on explicit approval. Explain planned files and diff, preserve user work, verify tests before reporting success. Ask before costly/destructive actions; protect secrets. Routine documentation updates are requested, not authorization for source changes. If blocked by access, provide patch and disclose it.
+Inspect the existing code, implement agreed changes directly, and explain how they work. Preserve user work and verify results before reporting success. Ask before costly or destructive actions and protect secrets. If access blocks a change, provide the patch and describe the blocker.
 
 Update this agreement and AGENTS when learner changes collaboration preferences. Keep earlier preferences or note supersession; do not silently substitute assistant preferences.
