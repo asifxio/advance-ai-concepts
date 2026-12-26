@@ -1,8 +1,8 @@
 # Learning-first agreement
 
-## Current build-along checkpoint - 2026-12-17
+## Current build-along checkpoint - 2026-12-26
 
-Learner clarified that the goal is to learn by building the GraphRAG project together. Each implementation step should explain the purpose, provide a concrete task the learner can run, and review their code and output. That December 12 checkpoint described the then-next Lesson 6 Neo4j exercise and is historical. The current learning position is the Phase 2 pgvector activation/type-check exercise documented in [LEARNING_LOG.md](LEARNING_LOG.md) and [HANDOFF.md](HANDOFF.md); its output is pending. Preserve the original lesson numbering and do not invent Lesson 7.
+Learner clarified that the goal is to learn by building the GraphRAG project together. Each implementation step should explain the purpose, provide a concrete task the learner can run, and review their code and output. That December 12 checkpoint described the then-next Lesson 6 Neo4j exercise and is historical. The learner has verified pgvector activation and chosen to store chunk content with embeddings. Continue by teaching and designing the Phase 2 table contract before writing schema or application code. See [LEARNING_LOG.md](LEARNING_LOG.md) and [HANDOFF.md](HANDOFF.md). Preserve original lesson numbering; do not invent Lesson 7.
 
 Reconstructed from the learner's explicit project goal and the supplied migration discussion. Original custom instructions are unavailable; this is not a verbatim recovery.
 

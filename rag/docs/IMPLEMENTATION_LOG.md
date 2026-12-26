@@ -1,5 +1,9 @@
 # Implementation log
 
+## PostgreSQL pgvector activation verified - 2026-12-26
+
+Learner reported running `CREATE EXTENSION IF NOT EXISTS vector` in DBeaver. `CREATE EXTENSION` reported zero updated rows; a subsequent `vector(3)` cast returned `[1,2,3]`, and a query returned database `rag`, extension `vector`, version `1.0.0`. This is learner-provided runtime evidence that the extension is installed and the type works in `rag`. No application schema, table, or code was created. Next: design the table contract; learner prefers storing original chunk content beside its embedding.
+
 ## PostgreSQL connectivity and pgvector availability - 2026-12-17
 
 After the learner reported completing DBeaver setup, a read-only psycopg query returned `('rag', 'vector', '1.0.0', None)` from `pg_available_extensions`. This confirms PostgreSQL connectivity and that the `vector` extension is available for activation in `rag`. Next: learner enables the extension and checks that SQL accepts the `vector` type.

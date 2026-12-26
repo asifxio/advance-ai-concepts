@@ -1,19 +1,19 @@
 # Current status
 
-## Current implementation and learning checkpoint - 2026-12-17
+## Current implementation and learning checkpoint - 2026-12-26
 
 | Area | Status | Evidence |
 |---|---|---|
 | Corpus and extraction | Verified for this run | Three documents, 84 chunks processed, 83 valid, one excluded for a quote that failed validation |
 | Resolution and graph import | Core Phase 1 verified | 80 entities, 37 typed relationships, 53 evidence records. The learner's replay created zero new entities, edges, or evidence nodes |
 | Source traceability | Verified | Read-only checks matched corpus IDs and typed endpoints in Neo4j and all 53 stored quotes to the source chunks under whitespace normalization |
-| Vector setup | PostgreSQL connectivity verified; extension activation pending | Read-only psycopg query connected to database `rag` at `127.0.0.1:5432`; `vector` 1.0.0 is available but `installed_version` is NULL. Learner's extension-activation/type-check output is pending |
+| Vector setup | Extension activation and type check verified by learner | Learner reported `CREATE EXTENSION IF NOT EXISTS vector`, a successful `[1,2,3]` cast to `vector(3)`, and `rag, vector, 1.0.0` from `pg_extension` |
 | Vector experiment | One passage and two query embeddings exercised | Learner reported a 768-dimensional `gemini-embedding-001` passage embedding for `chunk_386246ac5358b86f793f`; related/unrelated query cosine scores were 0.7165/0.4550. No persisted vector schema, corpus ingestion, retrieval pipeline, or retrieval benchmark is implemented/verified |
 | Later RAG stages | Planned | Routing, answer generation, citation validation, API endpoint, and hybrid-vs-vector evaluation remain future work |
 
-Learning continuity: Lesson 6 remains the last confirmed numbered lesson; subsequent Phase 2 learning is recorded without inventing a Lesson 7. The latest exercise introduced PostgreSQL extension activation and a `vector(3)` type check; its output and understanding are unassessed. See [HANDOFF.md](HANDOFF.md) for the exact next step. Earlier dated checkpoints below are historical.
+Learning continuity: Lesson 6 remains the last confirmed numbered lesson; subsequent Phase 2 learning is recorded without inventing a Lesson 7. The learner completed the pgvector activation/type check and selected storing chunk text with vectors. Understanding of the schema trade-offs remains to be assessed. See [HANDOFF.md](HANDOFF.md) for the exact next step. Earlier dated checkpoints below are historical.
 
-Phase 1's graph import and provenance acceptance remain verified as recorded below. The current graph writer is `src/graph_insertion/graph_insertion.py`; the exact code layout is summarized in [ARCHITECTURE.md](ARCHITECTURE.md). Deferred graph work includes embedding-based entity matching and namespace refinement.
+Phase 1's graph import and provenance acceptance remain verified as recorded below. The current graph writer is `src/graph_insertion/graph_insertion.py`; the exact code layout is summarized in [ARCHITECTURE.md](ARCHITECTURE.md). The vector content-storage design is accepted but not implemented. Deferred graph work includes embedding-based entity matching and namespace refinement.
 
 ## Phase 1 core acceptance - 2026-12-13
 

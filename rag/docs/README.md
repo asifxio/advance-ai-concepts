@@ -1,8 +1,8 @@
 # Enterprise Knowledge Graph RAG — Learning & Engineering Workspace
 
-## Current project checkpoint · 2026-12-17
+## Current project checkpoint · 2026-12-26
 
-Phase 1's core deliverable is recorded as verified: three documents, 84 chunks, 83 valid extraction records, and a queryable Neo4j graph with 80 entities, 37 relationships, and 53 source quotes. Phase 2 has a recorded PostgreSQL connection and one-passage embedding exercise. pgvector is available but was not yet activated in database `rag` at the last query; schema, corpus ingestion, retrieval, and evaluation remain pending.
+Phase 1's core deliverable is recorded as verified: three documents, 84 chunks, 83 valid extraction records, and a queryable Neo4j graph with 80 entities, 37 relationships, and 53 source quotes. In Phase 2, the learner verified pgvector 1.0.0 activation in `rag` and completed a `vector(3)` type check. The learner chose to store chunk content with vectors; schema, corpus ingestion, retrieval, and evaluation remain pending.
 
 Start with [HANDOFF.md](HANDOFF.md) for the next build step, [CURRENT_STATUS.md](CURRENT_STATUS.md) for evidence and limits, and [ARCHITECTURE.md](ARCHITECTURE.md) for the current source map. Earlier migration findings remain below as history.
 

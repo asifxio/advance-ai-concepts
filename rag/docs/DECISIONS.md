@@ -1,5 +1,11 @@
 # Decisions
 
+## Phase 2 store chunk text with its embedding - 2026-12-26
+
+**Status: accepted by learner for the Phase 2 project design.** Store the original chunk content alongside its embedding and chunk metadata in PostgreSQL. Rationale: a successful vector search should be able to return the retrieved passage directly, without an additional lookup into the JSONL chunk files. Keep the stable original `chunk_id` so vector results still join to Neo4j evidence and citations.
+
+Alternative considered: store only IDs, metadata, and vectors in PostgreSQL, then fetch text from the original chunk files. This avoids copying text but requires and maintains a second lookup path. The choice to store content is a target design decision only; no table or application code has been created. Table schema, update/version behavior, and corpus embedding ingestion remain to be designed.
+
 ## Phase 2 sample embedding configuration - 2026-12-13
 
 Trial configuration: `gemini-embedding-001`, `RETRIEVAL_DOCUMENT`, and 768 dimensions. The text-only model supports explicit passage and query task types and can use the existing Gemini client. Google's default is 3072 dimensions. The trial uses a documented smaller size that fits pgvector's standard HNSW `vector` index limit. Gemini Embedding 2 is an available alternative. Confirm the live output length and evaluate retrieval before adopting a corpus-wide configuration. Distance metric remains open.

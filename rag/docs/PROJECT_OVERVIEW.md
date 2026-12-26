@@ -196,7 +196,10 @@ Each vector record should contain:
 - Section path.
 - Document date.
 - Entity IDs mentioned in the chunk.
+- Original chunk content, so a vector search result can return its source passage directly.
 - Embedding vector.
+
+The vector record retains the same `chunk_id` as graph evidence. Storing content with the vector is the accepted project design; the exact relational schema and update/version strategy remain to be designed.
 
 #### 2.2 Maintain shared chunk identifiers
 

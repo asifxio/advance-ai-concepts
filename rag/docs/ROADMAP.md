@@ -1,10 +1,10 @@
 # Roadmap
 
-## Current checkpoint - 2026-12-17
+## Current checkpoint - 2026-12-26
 
-Phase 1 graph ingestion, replay, and evidence provenance are documented as accepted. Phase 2 is the active milestone. PostgreSQL connectivity to database `rag` succeeded; pgvector 1.0.0 was available but not installed in the database at the last recorded check. A one-passage embedding and two-query cosine comparison have been reported. Persistent vector schema, corpus ingestion, retrieval, and retrieval evaluation remain outstanding.
+Phase 1 graph ingestion, replay, and evidence provenance are documented as accepted. Phase 2 is the active milestone. The learner verified pgvector 1.0.0 is installed in database `rag`; a one-passage embedding and two-query cosine comparison have also been reported. Learner accepted storing chunk content beside vectors. Persistent vector schema, corpus ingestion, retrieval, and retrieval evaluation remain outstanding.
 
-**Immediate next action:** review the learner's pending `CREATE EXTENSION vector` and `vector(3)` check output. Then agree the table contract using original chunk IDs before implementing persistence. Preserve the existing 768-dimensional sample configuration as a trial; do not treat it as a corpus-wide decision. See [HANDOFF.md](HANDOFF.md) for learning continuity and exact evidence.
+**Immediate next action:** design the table contract using original chunk IDs and stored chunk content before implementing persistence. Preserve the existing 768-dimensional sample configuration as a trial; do not treat it as a corpus-wide decision. See [HANDOFF.md](HANDOFF.md) for learning continuity and exact evidence.
 
 ## Next milestone - Phase 2
 

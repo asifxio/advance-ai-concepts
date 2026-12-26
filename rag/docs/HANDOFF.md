@@ -1,17 +1,17 @@
 # Handoff — resume existing project
 
-## Current resume snapshot - 2026-12-17
+## Current resume snapshot - 2026-12-26
 
 ### Next concrete action
-Review the learner's pending DBeaver SQL output for `CREATE EXTENSION vector` and a three-value `vector(3)` cast. The last confirmed read-only query connected to PostgreSQL database `rag` at `127.0.0.1:5432` and found pgvector 1.0.0 available with `installed_version` NULL. Do not assume extension activation succeeded until its output is supplied. After confirming the type, continue the Phase 2 build-along by discussing the chunk table contract before creating a schema or bulk-loading embeddings.
+Continue Phase 2 by designing the chunk-table contract before creating a schema or bulk-loading embeddings. The learner reported successful extension activation, a `vector(3)` cast returning `[1,2,3]`, and installed extension `vector` version `1.0.0` in database `rag`. The learner chose to store original chunk content alongside its embedding; discuss row identity, metadata, model/version tracking, and update behavior next. No table or application code has been created.
 
 ### Learning resume point
-The last confirmed numbered lesson remains **Lesson 6 — Neo4j and Graph Persistence**. The learner later practiced Phase 2 embedding/provenance/similarity topics; the latest entry is [LEARNING_LOG.md](LEARNING_LOG.md), “Phase 2 pgvector activation exercise - 2026-12-17.” Extension activation and the `vector(3)` check were introduced, but results and understanding are not yet assessed. Do not invent a Lesson 7 number or infer mastery.
+The last confirmed numbered lesson remains **Lesson 6 — Neo4j and Graph Persistence**. The learner later practiced Phase 2 embedding/provenance/similarity topics; the latest entry is [LEARNING_LOG.md](LEARNING_LOG.md). The pgvector activation/type-check exercise succeeded. The learner explained a design preference for storing content with vectors; schema trade-offs and independent understanding remain to be assessed. Do not invent a Lesson 7 number or infer mastery.
 
 ### Engineering checkpoint
 - Phase 1 graph acceptance is documented as verified: 84 chunks, 83 valid extraction records, 80 entities, 37 typed relationships, and 53 evidence records; replay created no duplicates and quote provenance was checked.
 - The graph writer is `src/graph_insertion/graph_insertion.py` (`write_graph` / `main`); it loads a `ResolvedGraph`, writes entities, typed relationships, and evidence in one Neo4j transaction. The old importer path under `scripts/` is historical documentation and is not the current source path.
-- Phase 2 has one reported 768-dimensional passage embedding and one-passage cosine comparison. PostgreSQL connectivity is documented; vector extension activation, persistent schema, corpus embedding ingestion, retrieval, and evaluation remain pending.
+- Phase 2 has one reported 768-dimensional passage embedding, one-passage cosine comparison, and verified pgvector activation. Storing content with embeddings is an accepted target design. Persistent schema, corpus embedding ingestion, retrieval, and evaluation remain pending.
 - Current Compose declares local Neo4j and PostgreSQL/pgvector services. Do not print or expose `.env` values. Check actual service/runtime state before relying on it.
 
 ### Session workflow

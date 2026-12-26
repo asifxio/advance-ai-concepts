@@ -1,6 +1,6 @@
 # Architecture
 
-## Current actual architecture · 2026-12-17
+## Current actual architecture · 2026-12-26
 
 | Stage | Entry point or artifact | Output |
 |---|---|---|
@@ -10,9 +10,9 @@
 | Persistence | `src/graph_insertion/graph_insertion.py` (`write_graph`, `main`) | Loads a `ResolvedGraph`; writes entity nodes, typed relationships, and evidence nodes in one Neo4j transaction |
 | Sample lookup | `scripts/read_graph_evidence.py` | Parameterized read query for outgoing `PROVIDES` edges and source quotes |
 | Embedding experiment | `scripts/inspect_embedding.py` | Reads one saved chunk, requests a 768-dimensional Gemini passage embedding, and compares two query embeddings; does not persist vectors |
-| PostgreSQL | `docker-compose.yml`; read-only connectivity noted in `IMPLEMENTATION_LOG.md` | PostgreSQL 16/pgvector 1.0.0 service is configured; `vector` was available but not installed in `rag` at the last recorded query. No application schema or ingestion/retrieval implementation is documented |
+| PostgreSQL | `docker-compose.yml`; setup evidence in `IMPLEMENTATION_LOG.md` | PostgreSQL 16/pgvector 1.0.0 is configured; learner verified the extension is installed in `rag` and accepted storing chunk content with embeddings. No application schema or ingestion/retrieval implementation is documented |
 
-The recorded Phase 1 acceptance check matched all 80 corpus entity IDs, 37 typed edges and 53 quotes against Neo4j and source chunks. The original chunk ID is the intended join between graph evidence and vector rows. PostgreSQL connectivity and a single passage/query embedding experiment are recorded, but a persisted vector path, routing, grounded answer generation, API, and evaluation remain unimplemented.
+The recorded Phase 1 acceptance check matched all 80 corpus entity IDs, 37 typed edges and 53 quotes against Neo4j and source chunks. The original chunk ID is the intended join between graph evidence and vector rows. PostgreSQL connectivity and extension activation plus a single passage/query embedding experiment are recorded, but a persisted vector path, routing, grounded answer generation, API, and evaluation remain unimplemented.
 
 ## Phase 1 batched extraction - 2026-12-12
 
@@ -63,7 +63,7 @@ Question -> router -> graph templates / vector search / both
 Constrained domain ontology, validated extraction, cache by document hash and budget cost. Normalize/resolve aliases; canonical entities with alias lists. MERGE for repeatability and edge provenance. Stable chunk IDs connect both stores. Design issues to inspect: direction, temporal assertions, conflicting/multiple sources, stable identity, constraints and transaction behavior. MERGE alone does not ensure uniqueness in every design.
 
 ### Vector retrieval
-Embed the same chunks, preserve metadata (document ID, section path, date, entity IDs). pgvector/HNSW, measure recall at k and ef_search trade-off before router. Verify model/dimension, metric, index/filter behavior and embedding version.
+Embed the same chunks; store original text, shared chunk ID, and metadata (document ID, section path, date, entity IDs) alongside the vector. Use pgvector/HNSW and measure recall at k and ef_search trade-off before router. Verify model/dimension, metric, index/filter behavior and embedding version. The accepted content-storage choice is a target design; its schema and update behavior remain pending.
 
 ### Routing and graph execution
 Constrained few-shot enum router and low-confidence dual fallback. Resolve question entities; use reviewed Cypher templates with validated parameters, not arbitrary generated queries. Log decisions and outcome. Suggested safeguards: read-only privileges, query limits and timeouts.

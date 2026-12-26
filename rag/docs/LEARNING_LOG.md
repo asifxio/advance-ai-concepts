@@ -1,5 +1,9 @@
 # Learning log — actual progress
 
+## Phase 2 pgvector activation and content-storage decision - 2026-12-26
+
+Learner ran `CREATE EXTENSION IF NOT EXISTS vector`; DBeaver showed zero updated rows. A `vector(3)` cast returned `[1,2,3]`, and `pg_extension` query showed `rag`, `vector`, version `1.0.0`. Exercise succeeded. Explained that the embedding is not reversible text and that retrieval uses `chunk_id` to locate source content. Learner chose to store content alongside vectors, consistent with direct passage return; the schema has not been created and table/version trade-offs remain to be discussed. Understanding of the database mechanics is not yet assessed. Next: design one-row-per-chunk contract using actual chunk fields and shared `chunk_id`, then review the learner's reasoning before writing any schema.
+
 ## Phase 2 pgvector activation exercise - 2026-12-17
 
 Learner reported completing DBeaver setup. Introduced database-level extension activation and a `vector(3)` cast to check the type before defining the 768-dimensional chunk schema. Exercise results and understanding remain unassessed. Next: review the vector cast output.
