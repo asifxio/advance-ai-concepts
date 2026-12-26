@@ -1,8 +1,8 @@
 # Learning path
 
-## Verified learning checkpoint - 2026-12-13
+## Current learning checkpoint - 2026-12-26
 
-Lesson 6 practical work reached live Neo4j import, repeatable writes, source evidence retrieval, and resolution across documents. See [LEARNING_LOG.md](LEARNING_LOG.md) for learner evidence. The next project topic is Phase 2 vector retrieval: embedding representations, similarity, and shared chunk IDs. The original next lesson number remains unrecovered.
+Lesson 6 practical work reached Neo4j import, repeatable writes, source evidence retrieval, and cross-document resolution. Subsequent project learning has covered Phase 2 embeddings, provenance, similarity, and pgvector activation/type checking. The learner has chosen to store chunk content with vectors; table schema and understanding of trade-offs remain to be worked through. See [LEARNING_LOG.md](LEARNING_LOG.md) and [HANDOFF.md](HANDOFF.md). The original next lesson number remains unrecovered; do not infer or assign one.
 
 ## Original numbered curriculum — authoritative when recovered
 | Lesson | Title | Status |

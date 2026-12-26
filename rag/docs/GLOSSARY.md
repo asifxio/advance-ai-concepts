@@ -1,5 +1,22 @@
 # Glossary — reference only
 
+## Terms introduced in Phase 2 - 2026-12-17
+
+| Term | Project example |
+|---|---|
+| PostgreSQL extension | Database-installed feature package that adds types and functions. The `vector` extension must be enabled in database `rag` before using its vector type. Availability in PostgreSQL does not mean it is installed in that database. |
+| `vector(n)` | pgvector type whose value has `n` numeric components; `vector(3)` is a small type check, while the recorded embedding trial uses 768 dimensions. |
+
+## Terms introduced in Phase 2 - 2026-12-13
+
+| Term | Project example |
+|---|---|
+| Embedding | An ordered list of numbers produced from a passage or a search question by an embedding model. |
+| Vector dimension | The number of values in one embedding. A vector column with a fixed dimension requires that size for each stored embedding. |
+| Vector similarity | A score computed from a question vector and a passage vector to rank passages for retrieval. |
+| Cosine similarity | The dot product divided by the product of the vector lengths. It compares direction, with higher scores indicating more closely aligned vectors. |
+| Shared chunk ID | `chunk_386246ac5358b86f793f` identifies both the source of a graph quote and its intended vector record. |
+
 ## Terms practiced in Phase 1 - 2026-12-13
 
 | Term | Project example |

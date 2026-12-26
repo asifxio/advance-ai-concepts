@@ -19,8 +19,10 @@ This protocol is a new migration safeguard, requested in principle by the learne
 1. Capture evidence as work happens, not only after a long session. Do not depend on conversational memory.
 2. Record facts with source (learner statement, transcript, file/symbol, command result, commit). Label inferred/proposed items separately.
 3. Append historical records; correct stale current summaries without erasing history. Mark corrections and superseded decisions.
-4. Check consistency between LEARNING_LOG (canonical learning position), CURRENT_STATUS (canonical implementation summary), ROADMAP (future), HANDOFF (resume snapshot), and ARCHITECTURE (actual vs target).
+4. Keep a concise current snapshot at the top of HANDOFF, CURRENT_STATUS, ROADMAP, and ARCHITECTURE. Use HANDOFF as the session entry point, LEARNING_LOG as the canonical learning history, CURRENT_STATUS as the canonical implementation summary, ROADMAP for future work, and ARCHITECTURE for actual vs target. Logs retain detailed evidence. Avoid repeating full checkpoints across files; link to the canonical record.
 5. Verify file writes and links. Report changed files and anything that could not be updated. If no access, provide a patch for user to apply.
+
+When repository evidence contradicts an older document, first identify the dated checkpoint and current source/configuration. Correct the current summary and add a short supersession note where useful; do not rewrite history as if the newer state had always existed. Do not treat prose, dependencies alone, or a proposed architecture as proof of implemented/runtime behavior.
 
 ## Status meanings
 Learning: not recovered / introduced / studied / practiced / independently demonstrated; record confidence separately. Do not infer completion of earlier lessons from numbering alone. Implementation: unknown / planned / in progress / implemented (inspected code) / tested (actual execution) / verified (acceptance criteria met) / blocked. A failing test is still an executed test, not verified behavior.

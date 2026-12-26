@@ -1,12 +1,31 @@
 # Handoff — resume existing project
 
+## Current resume snapshot - 2026-12-26
+
+### Next concrete action
+The learner ran `uv run python -m scripts.inspect_embedding` and both questions ranked the expected passage first. Next, design corpus ingestion and a small set of questions with labeled relevant chunk IDs. Use exact cosine search to establish a retrieval baseline before comparing HNSW.
+
+### Learning resume point
+The last confirmed numbered lesson remains **Lesson 6 — Neo4j and Graph Persistence**. The learner later practiced Phase 2 embedding/provenance/similarity topics; the latest entry is [LEARNING_LOG.md](LEARNING_LOG.md). The pgvector activation/type-check exercise succeeded. The learner explained a design preference for storing content with vectors; schema trade-offs and independent understanding remain to be assessed. Do not invent a Lesson 7 number or infer mastery.
+
+### Engineering checkpoint
+- Phase 1 graph acceptance is documented as verified: 84 chunks, 83 valid extraction records, 80 entities, 37 typed relationships, and 53 evidence records; replay created no duplicates and quote provenance was checked.
+- The graph writer is `src/graph_insertion/graph_insertion.py` (`write_graph` / `main`); it loads a `ResolvedGraph`, writes entities, typed relationships, and evidence in one Neo4j transaction. The old importer path under `scripts/` is historical documentation and is not the current source path.
+- Phase 2 has one reported 768-dimensional passage embedding, one-passage cosine comparison, and verified pgvector activation. The learner reported creating `chunk_embeddings` in `rag`. The learner reported a successful first insert and readback. Corpus ingestion, retrieval, and evaluation remain pending.
+- Current Compose declares local Neo4j and PostgreSQL/pgvector services. Do not print or expose `.env` values. Check actual service/runtime state before relying on it.
+
+### Session workflow
+Read `AGENTS.md`, this snapshot, `CURRENT_STATUS.md`, the relevant decision, and the actual source before the next task. Check `git status --short`. Implement agreed code changes directly and explain them in small learning steps. Update affected summaries and logs according to `DOCUMENTATION_PROTOCOL.md`.
+
 ## Resume here - 2026-12-13
+
+**Next exercise.** The learner verified cosine scores of 0.7165 for the Pydantic question and 0.4550 for the unrelated question against one passage. Add and start the proposed PostgreSQL 16/pgvector Compose service locally, then confirm `vector` is available in the `rag` database. The mentor's Docker Desktop engine access was denied. The proposed Compose definition parsed successfully offline. Extension activation and schema creation follow in a separate step.
 
 **Build checkpoint.** The core Phase 1 corpus is already imported into Neo4j. The learner reran the import and reported zero creations. The read-only check confirmed 80 entities, 37 relationships, and 53 evidence records against the graph JSON and original source chunks.
 
-**Teaching checkpoint.** The learner can distinguish chunk inputs, extraction JSONL outputs, resolved graph JSON, and Neo4j persistence. Continue with the Phase 2 introduction to embeddings, similarity, and shared chunk IDs. Preserve the existing lesson numbering. The original next lesson number has not been recovered.
+**Teaching checkpoint.** The Phase 2 introduction traces `Pydantic USES pydantic-core` to `chunk_386246ac5358b86f793f` and maps that passage to a future vector row. Lesson 6 remains the last confirmed numbered lesson.
 
-**First exercise.** Choose a small set of existing chunks, inspect their IDs, and map each to the fields needed for a vector record. Discuss the embedding model and vector dimension before indexing. See [ROADMAP.md](ROADMAP.md) for Phase 2 acceptance criteria. One rejected extraction and deferred resolver improvements are documented Phase 1 limitations.
+**First exercise verified.** Learner ran the PowerShell lookup and reported matching IDs, `QuoteInPassage = True`, and `PassageCharacters = 1708`. Walkthrough covers the lookup from the saved graph fact through its evidence to the JSONL record. PostgreSQL setup, schema, retrieval, and evaluation are pending. See [ROADMAP.md](ROADMAP.md) for Phase 2 acceptance criteria.
 
 ## Phase 1 core acceptance - 2026-12-13
 

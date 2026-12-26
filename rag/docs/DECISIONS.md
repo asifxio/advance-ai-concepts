@@ -1,5 +1,23 @@
 # Decisions
 
+## Phase 2 store chunk text with its embedding - 2026-12-26
+
+**Status: accepted by learner for the Phase 2 project design.** Store the original chunk content alongside its embedding and chunk metadata in PostgreSQL. Rationale: a successful vector search should be able to return the retrieved passage directly, without an additional lookup into the JSONL chunk files. Keep the stable original `chunk_id` so vector results still join to Neo4j evidence and citations.
+
+Alternative considered: store only IDs, metadata, and vectors in PostgreSQL, then fetch text from the original chunk files. This avoids copying text but requires and maintains a second lookup path. The choice to store content is a target design decision only; no table or application code has been created. Table schema, update/version behavior, and corpus embedding ingestion remain to be designed.
+
+## Phase 2 sample embedding configuration - 2026-12-13
+
+Trial configuration: `gemini-embedding-001`, `RETRIEVAL_DOCUMENT`, and 768 dimensions. The text-only model supports explicit passage and query task types and can use the existing Gemini client. Google's default is 3072 dimensions. The trial uses a documented smaller size that fits pgvector's standard HNSW `vector` index limit. Gemini Embedding 2 is an available alternative. Confirm the live output length and evaluate retrieval before adopting a corpus-wide configuration. Distance metric remains open.
+
+References: https://ai.google.dev/gemini-api/docs/embeddings and https://github.com/pgvector/pgvector#hnsw.
+
+Learner verified the requested 768 dimensions on one passage. Cosine similarity is the trial metric for comparing two query vectors against that passage. Corpus-wide retrieval quality and the final storage/index settings remain open.
+
+## Proposed local PostgreSQL setup - 2026-12-13
+
+Use `pgvector/pgvector:1.0.0-pg16` in the existing Compose project for the build-along. It bundles pgvector with PostgreSQL and pins both versions. Use a localhost port and a named volume alongside the existing Neo4j service. A plain PostgreSQL image would require a separate pgvector installation. Compose parsing and PostgreSQL connectivity were later recorded as successful. The database reported pgvector 1.0.0 available but not installed; extension activation and the durable schema remain pending. This records the observed setup, not final adoption of vector schema/index choices.
+
 ## Phase 1 baseline and Phase 2 identity contract - 2026-12-13
 
 - **Verified design in use:** Evidence nodes are keyed by relationship ID, chunk ID, and exact quote. The graph import preserves existing IDs and writes the input graph in one transaction. This supports replay and direct lookup of source quotes.

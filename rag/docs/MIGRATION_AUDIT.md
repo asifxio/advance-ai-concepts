@@ -1,5 +1,7 @@
 # Migration audit and recovery ledger
 
+> **Historical snapshot.** This audit describes repository evidence gathered on 2026-12-10 and must not be used as the current implementation inventory. Later dated entries and live source supersede its statements about missing graph persistence and source paths. Current state: [CURRENT_STATUS.md](CURRENT_STATUS.md); current source map: [ARCHITECTURE.md](ARCHITECTURE.md); resume point: [HANDOFF.md](HANDOFF.md). The original audit evidence below is retained as history.
+
 ## Repository recovery — 2026-12-10
 
 This inspection supersedes the implementation unknowns in the historical migration snapshot below. It does not recover the original lesson transcripts or certify a lossless migration.

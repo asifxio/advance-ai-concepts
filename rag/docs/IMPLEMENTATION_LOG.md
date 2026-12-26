@@ -1,5 +1,55 @@
 # Implementation log
 
+## Phase 2 two passage ranking verified by learner
+
+The learner ran the PostgreSQL ranking exercise. The Pydantic question ranked the Pydantic passage first (cosine distance 0.2835 versus 0.4749). The FastAPI question ranked the FastAPI passage first (0.2134 versus 0.4525). Both matched the expected order. This verifies the reported two passage exercise. Corpus Recall@k and HNSW comparison remain pending.
+
+## Phase 2 two passage retrieval exercise
+
+Updated `scripts/inspect_embedding.py` to reuse existing trial embeddings, insert missing sample passages, and rank the Pydantic and FastAPI passages for two questions using PostgreSQL cosine distance. Existing pytest suite passed (4 tests). Offline checks exercised the missing sample insert, replay without a passage embedding call, and ranking parameters. Live provider and PostgreSQL results are pending.
+
+## Phase 2 first chunk insert and readback
+
+The learner confirmed `chunk_embeddings` was empty in `rag`, then reported reading back `chunk_386246ac5358b86f793f` with index 26, date 2024-04-01, 1708 characters, five entity IDs, 768 dimensions, and model `gemini-embedding-001`. The later passage export showed the expected Pydantic section and matched all five canonical entity IDs. Vector ranking remains pending.
+
+## Phase 2 chunk table creation reported by learner
+
+The learner reported running the agreed `CREATE TABLE chunk_embeddings` in `rag`. The table uses the original `chunk_id` as its primary key and stores chunk metadata, entity IDs, passage text, a `vector(768)` embedding, and its model name. The catalog and row count have not been independently checked. Next, inspect the schema and insert one real chunk.
+
+## PostgreSQL pgvector activation verified - 2026-12-26
+
+Learner reported running `CREATE EXTENSION IF NOT EXISTS vector` in DBeaver. `CREATE EXTENSION` reported zero updated rows; a subsequent `vector(3)` cast returned `[1,2,3]`, and a query returned database `rag`, extension `vector`, version `1.0.0`. This is learner-provided runtime evidence that the extension is installed and the type works in `rag`. No application schema, table, or code was created. Next: design the table contract; learner prefers storing original chunk content beside its embedding.
+
+## PostgreSQL connectivity and pgvector availability - 2026-12-17
+
+After the learner reported completing DBeaver setup, a read-only psycopg query returned `('rag', 'vector', '1.0.0', None)` from `pg_available_extensions`. This confirms PostgreSQL connectivity and that the `vector` extension is available for activation in `rag`. Next: learner enables the extension and checks that SQL accepts the `vector` type.
+
+## PostgreSQL Compose setup and DBeaver installation attempt - 2026-12-17
+
+Learner reported completing Docker setup. Inspected `docker-compose.yml` and confirmed the `postgres` service uses `pgvector/pgvector:1.0.0-pg16`, exposes localhost port 5432, and uses the `postgres_data` volume. The session could not launch WinGet, and the official installer download failed DNS resolution. A credentialed read-only PostgreSQL connection timed out. Next: install and connect from Windows, then check extension availability.
+
+## Live cosine probe and PostgreSQL preflight - 2026-12-13
+
+Learner ran `uv run python -m scripts.inspect_embedding` and reported cosine similarity 0.7165 for the Pydantic question and 0.4550 for the sourdough question. The rerun printed the same chunk ID and dimension with slightly different preview values. Docker Compose v2.39.2-desktop.1 parsed the proposed service and volume via `config --services` and `config --volumes` using a placeholder password. `docker info` was denied access to the Docker Desktop Linux engine pipe. PostgreSQL startup and database queries remain unverified. No source or Compose edits made by the mentor.
+
+## First live passage embedding verified by learner - 2026-12-13
+
+Learner reported `chunk_386246ac5358b86f793f`, 1708 passage characters, dimension 768, and preview values `[-0.015890105, -0.0022831408, 0.015038715, -0.050235104, 0.0023763515]`. Inspected the learner's `scripts/inspect_embedding.py`, which reads the original JSONL and requests `gemini-embedding-001` with `RETRIEVAL_DOCUMENT`. Next: compare one related and one unrelated query with cosine similarity. No additional mentor API calls or source edits.
+
+## Phase 2 sample embedding probe - 2026-12-13
+
+Verified the one-passage Python exercise with the repository virtual environment and a stubbed `embed_documents` method. It found the expected 1708-character passage and passed the full text, `RETRIEVAL_DOCUMENT`, and `output_dimensionality=768` to the client method. It printed the expected ID and the 768-element stub result. This check made no API call or database write. Live provider output is pending.
+
+## Phase 2 learner provenance lookup - 2026-12-13
+
+Learner reproduced the read-only PowerShell lookup of relationship `rel_6a91069b408750b735e1ddd8` in the saved corpus and its evidence in the original JSONL. Reported matching IDs (`chunk_386246ac5358b86f793f`), exact quote membership (`True`), and a saved passage length of 1708 characters. This verifies file-level provenance for the sample. Vector retrieval and cross-store validation remain pending.
+
+## Phase 2 repository preflight - 2026-12-13
+
+- `docker-compose.yml` declares only Neo4j. `pyproject.toml` declares `psycopg[binary]` and `pgvector`. Source, script and test inspection found no vector ingestion or retrieval implementation.
+- A read-only PowerShell JSONL check found 57, 16 and 11 chunks in the three files, with 84 unique IDs. Reading `data/resolved/corpus.json` and the matching chunk file found the exact evidence quote for `Pydantic USES pydantic-core` in `chunk_386246ac5358b86f793f`, a passage with `char_count` 1708.
+- No source changes, database calls or embedding requests during this check. Next: review the learner's provenance lookup, then verify the dimension of a real sample embedding.
+
 ## Reproducible Phase 1 acceptance summary - 2026-12-13
 
 - **Extraction:** Three original chunk JSONL files contained 84 records. Extraction produced 83 valid records and one rejected record with a quote that differed from the source Markdown.

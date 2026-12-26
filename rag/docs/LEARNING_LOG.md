@@ -1,5 +1,51 @@
 # Learning log — actual progress
 
+## Phase 2 two passage ranking completed
+
+The learner posted both ranked pairs from PostgreSQL. The more relevant passage had the lower distance for each question. The exercise demonstrated how cosine distance orders results in SQL. Next, discuss how a labeled set and exact search establish a baseline before evaluating HNSW.
+
+## Phase 2 two passage ranking exercise
+
+Discussed why ranking requires a contrasting passage and how cosine distance relates to cosine similarity. The learner asked Codex to implement agreed code changes and then explain them. The sample script is ready for the learner to compare the rankings. No live result or assessment has been recorded.
+
+## Phase 2 first real vector row
+
+The learner verified the empty table baseline and posted the expected summary for the first real chunk row. Reviewed how a parameterized insert combines the saved passage, document metadata, resolved entity IDs, and a passage embedding. Next, inspect the stored text and IDs, then test exact vector ranking with more than one passage.
+
+## Phase 2 chunk table design and creation
+
+The learner correctly explained that a primary key permits one row per chunk and chose to replace the current embedding when changing models. Reviewed constraints and how resolved entities map to chunks through `source_chunk_ids`. The learner reported creating `chunk_embeddings`. Next, assemble and read back one real row.
+
+## Phase 2 pgvector activation and content-storage decision - 2026-12-26
+
+Learner ran `CREATE EXTENSION IF NOT EXISTS vector`; DBeaver showed zero updated rows. A `vector(3)` cast returned `[1,2,3]`, and `pg_extension` query showed `rag`, `vector`, version `1.0.0`. Exercise succeeded. Explained that the embedding is not reversible text and that retrieval uses `chunk_id` to locate source content. Learner chose to store content alongside vectors, consistent with direct passage return; the schema has not been created and table/version trade-offs remain to be discussed. Understanding of the database mechanics is not yet assessed. Next: design one-row-per-chunk contract using actual chunk fields and shared `chunk_id`, then review the learner's reasoning before writing any schema.
+
+## Phase 2 pgvector activation exercise - 2026-12-17
+
+Learner reported completing DBeaver setup. Introduced database-level extension activation and a `vector(3)` cast to check the type before defining the 768-dimensional chunk schema. Exercise results and understanding remain unassessed. Next: review the vector cast output.
+
+## Phase 2 similarity exercise verified by learner - 2026-12-13
+
+Learner ran the comparison and reported 0.7165 for the Pydantic question and 0.4550 for the unrelated question against the same source passage. Observed ordering matched the exercise prediction. One passage and two questions demonstrate the comparison mechanics. Retrieval across passages and learner interpretation remain unassessed. Next exercise: start PostgreSQL with the pgvector image and check extension availability.
+
+## Phase 2 first live embedding - 2026-12-13
+
+Learner ran the single-passage exercise and supplied the expected chunk ID, 1708 characters, 768 vector dimensions, and five sample values. Successful execution demonstrated. Introduced cosine similarity as a comparison of vector directions. Next exercise compares a related and an unrelated query against the same passage. Similarity scores and learner interpretation are pending.
+
+## Phase 2 sample embedding exercise - 2026-12-13
+
+Introduced the single-passage `embed_documents` call, the document retrieval task type, configurable output dimensions, and the difference between passage character count and vector length. The sample reads the original JSONL chunk and copies its ID into the output. Learner live results and understanding remain unassessed. Next: review the measured vector length and preview values.
+
+## Phase 2 provenance exercise verified by learner - 2026-12-13
+
+Learner ran the PowerShell lookup and reported matching graph and intended vector row IDs (`chunk_386246ac5358b86f793f`), `QuoteInPassage = True`, and `PassageCharacters = 1708`. Learner asked how the command works. Walkthrough covers reading the resolved graph JSON, selecting the relationship and its first evidence item, parsing JSONL line by line, and finding the original passage by ID. Successful execution demonstrated. Independent explanation remains unassessed. Next: choose a model and measure one embedding's dimension from the full passage text.
+
+## Phase 2 introduction - 2026-12-13
+
+Introduced passage and query embeddings, similarity-based ranking, vector dimension, and the shared chunk ID used to connect source provenance and retrieval. The worked example maps the original passage for `Pydantic USES pydantic-core` to a future vector record. Lesson 6 remains the last confirmed numbered lesson.
+
+First exercise: follow the saved corpus evidence to `chunk_386246ac5358b86f793f` in the original JSONL and check that the quote occurs in the passage. Mentor verified the read-only lookup. Learner output and understanding are unassessed. Next: review the learner's result, then choose a model and inspect one embedding's dimension before defining the schema.
+
 ## Lesson 6 practical checkpoint - 2026-12-13
 
 **Neo4j and Graph Persistence.** Covered stable IDs, source provenance, `MERGE`, transactions, batch extraction, caching, and cross-document resolution. The learner identified request-per-minute exhaustion with one call per chunk and ran batched extraction successfully. The learner explained that extraction reads chunk files and creates extraction files, then supplied the zero-creation replay output from the corpus import.
