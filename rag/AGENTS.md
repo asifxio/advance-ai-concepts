@@ -36,4 +36,4 @@ Do not create invented entries to fill gaps. Preserve prior entries and evidence
 ## Git commit attribution
 After a certain progress is made, e.g. finishing a phase with human confirmation, or a sub phase, make a git commit.
 When you create a Git commit for changes you helped make, keep the configured Git author and add this trailer once, after a blank line at the end of the commit message:
-Co-authored-by: Codex <chatgpt-codex-connector[bot]@users.noreply.github.com>
+Co-authored-by: Codex <codex@openai.com>
