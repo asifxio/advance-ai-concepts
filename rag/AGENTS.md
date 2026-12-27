@@ -31,3 +31,9 @@ Follow docs/DOCUMENTATION_PROTOCOL.md. Do not wait for the user to remind you.
 - At the end of each substantial session, update `docs/HANDOFF.md` with both learning and engineering resume points, blockers, and the next concrete action. Reconcile other documents whose current facts changed; do not mechanically edit every document or append duplicate checkpoints. Keep one concise current snapshot at the top of each status-oriented document and retain detailed dated evidence in the appropriate log.
 
 Do not create invented entries to fill gaps. Preserve prior entries and evidence. Dates/statuses must be accurate. A lesson is not an implemented feature; an implementation is not proof of mastery.
+
+
+## Git commit attribution
+After a certain progress is made, e.g. finishing a phase with human confirmation, or a sub phase, make a git commit.
+When you create a Git commit for changes you helped make, keep the configured Git author and add this trailer once, after a blank line at the end of the commit message:
+Co-authored-by: Codex <chatgpt-codex-connector[bot]@users.noreply.github.com>
