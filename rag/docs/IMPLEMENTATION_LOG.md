@@ -1,5 +1,9 @@
 # Implementation log
 
+## Phase 2 exact retrieval scores reported by learner
+
+The learner reported mean Recall@1 = 0.833, Recall@3 = 0.917, and Recall@5 = 1.000 for the six seed questions. These are aggregate scores against the seed labels for the 84 chunk corpus. Per-question ranks and latency were not provided. HNSW comparison remains pending.
+
 ## Phase 2 exact retrieval baseline prepared
 
 Added six manually labeled seed questions across the three source documents and an evaluator that scores exact cosine retrieval at k = 1, 3, and 5. The query computes distances for the saved corpus before sorting. Offline checks confirmed all labels resolve to corpus IDs, verified the scoring arithmetic, and checked query parameters. The four existing tests passed. The live evaluator has not run.

@@ -1,5 +1,9 @@
 # Learning log — actual progress
 
+## Phase 2 exact retrieval baseline completed
+
+The learner reported the three live recall scores. At rank one, the score reached the maximum possible for four questions with one label and two with two labels. One secondary label remained outside the top three and all labels appeared in the top five. Next, distinguish label recall from agreement with exact neighbors in the HNSW comparison.
+
 ## Phase 2 exact Recall@k baseline
 
 The learner shared evidence of the full 84 chunk load with two embeddings reused. The next exercise uses six questions labeled before seeing rankings to measure the fraction of labeled relevant passages recovered at each cutoff. The seed labels are provisional and scores are pending. Next, interpret live misses before comparing HNSW.
