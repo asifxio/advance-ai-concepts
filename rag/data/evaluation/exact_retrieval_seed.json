@@ -1,0 +1,46 @@
+[
+  {
+    "id": "pydantic-construct",
+    "question": "How can I instantiate a Pydantic model from data I already trust and skip validation?",
+    "relevant_chunk_ids": [
+      "chunk_03e1a40588f03235d6eb",
+      "chunk_72a3cc0f10333ec9eeaf"
+    ]
+  },
+  {
+    "id": "pydantic-classvar",
+    "question": "How do I declare a Pydantic class attribute so it is excluded from the instance fields?",
+    "relevant_chunk_ids": [
+      "chunk_76e40fbcd21e7e6d42c4"
+    ]
+  },
+  {
+    "id": "fastapi-dependency-async",
+    "question": "Can an async FastAPI endpoint use a synchronous dependency and can a synchronous endpoint use an async dependency?",
+    "relevant_chunk_ids": [
+      "chunk_7113fdf64bc1c49db14d"
+    ]
+  },
+  {
+    "id": "fastapi-dependency-reuse",
+    "question": "How can multiple FastAPI routes reuse the same Annotated dependency declaration?",
+    "relevant_chunk_ids": [
+      "chunk_ff0c75014b5c226a7c95"
+    ]
+  },
+  {
+    "id": "fastapi-request-parameters",
+    "question": "How does FastAPI distinguish body, path, and query parameters in one route?",
+    "relevant_chunk_ids": [
+      "chunk_a39086a354f657b02e82"
+    ]
+  },
+  {
+    "id": "fastapi-request-docs",
+    "question": "Where do Pydantic request body schemas appear in FastAPI's generated documentation?",
+    "relevant_chunk_ids": [
+      "chunk_84adb8fcc80be360471b",
+      "chunk_155302b3fab09ad74c74"
+    ]
+  }
+]

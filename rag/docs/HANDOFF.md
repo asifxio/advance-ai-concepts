@@ -3,7 +3,7 @@
 ## Current resume snapshot - 2026-12-26
 
 ### Next concrete action
-The learner loaded all 84 chunks, reusing two embeddings and inserting 82. Next, label relevant chunk IDs and measure exact cosine Recall@k before comparing HNSW.
+The learner loaded all 84 chunks, reusing two embeddings and inserting 82. Run `uv run python -m scripts.evaluate_exact_retrieval` from `rag` to score the six seed questions against the full corpus before comparing HNSW. Review missed labels and plausible unlabeled hits.
 
 ### Learning resume point
 The last confirmed numbered lesson remains **Lesson 6 — Neo4j and Graph Persistence**. The learner later practiced Phase 2 embedding/provenance/similarity topics; the latest entry is [LEARNING_LOG.md](LEARNING_LOG.md). The pgvector activation/type-check exercise succeeded. The learner explained a design preference for storing content with vectors; schema trade-offs and independent understanding remain to be assessed. Do not invent a Lesson 7 number or infer mastery.

@@ -1,5 +1,9 @@
 # Learning log — actual progress
 
+## Phase 2 exact Recall@k baseline
+
+The learner shared evidence of the full 84 chunk load with two embeddings reused. The next exercise uses six questions labeled before seeing rankings to measure the fraction of labeled relevant passages recovered at each cutoff. The seed labels are provisional and scores are pending. Next, interpret live misses before comparing HNSW.
+
 ## Phase 2 corpus loading build step
 
 The loader uses the existing chunk ID as the lookup key and requires the stored model to match the trial before reusing a vector. It reverses graph entity provenance once and commits each batch so a rerun can skip previously saved work. Offline replay was demonstrated. Next, inspect the live preview and run the corpus load when authorized.

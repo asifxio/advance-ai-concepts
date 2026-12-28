@@ -1,5 +1,9 @@
 # Implementation log
 
+## Phase 2 exact retrieval baseline prepared
+
+Added six manually labeled seed questions across the three source documents and an evaluator that scores exact cosine retrieval at k = 1, 3, and 5. The query computes distances for the saved corpus before sorting. Offline checks confirmed all labels resolve to corpus IDs, verified the scoring arithmetic, and checked query parameters. The four existing tests passed. The live evaluator has not run.
+
 ## Phase 2 corpus load verified by learner
 
 The learner ran the preview and apply commands against local PostgreSQL. Preview found 84 corpus chunks, two reusable rows, and 82 missing rows. Apply committed 82 new rows and the loader confirmed all 84 corpus chunk IDs have `gemini-embedding-001` embeddings. Next, establish exact retrieval scores on questions labeled before running the benchmark.
