@@ -10,6 +10,7 @@
 | Vector setup | Extension activation and type check verified by learner | Learner reported `CREATE EXTENSION IF NOT EXISTS vector`, a successful `[1,2,3]` cast to `vector(3)`, and `rag, vector, 1.0.0` from `pg_extension` |
 | Vector experiment | Two passage PostgreSQL ranking verified by learner | Both queries ranked the expected passage first. Pydantic distances were 0.2835 and 0.4749. FastAPI distances were 0.2134 and 0.4525. Corpus ingestion and retrieval evaluation remain pending |
 | Later RAG stages | Planned | Routing, answer generation, citation validation, API endpoint, and hybrid-vs-vector evaluation remain future work |
+| Corpus loader | Live corpus load verified by learner | Preview found two reusable rows and 82 missing. Apply inserted 82 and confirmed all 84 corpus chunks have `gemini-embedding-001` embeddings |
 
 Learning continuity: Lesson 6 remains the last confirmed numbered lesson; subsequent Phase 2 learning is recorded without inventing a Lesson 7. The learner completed the pgvector activation/type check and selected storing chunk text with vectors. Understanding of the schema trade-offs remains to be assessed. See [HANDOFF.md](HANDOFF.md) for the exact next step. Earlier dated checkpoints below are historical.
 

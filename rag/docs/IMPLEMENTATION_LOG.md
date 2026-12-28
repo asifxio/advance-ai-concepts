@@ -1,5 +1,13 @@
 # Implementation log
 
+## Phase 2 corpus load verified by learner
+
+The learner ran the preview and apply commands against local PostgreSQL. Preview found 84 corpus chunks, two reusable rows, and 82 missing rows. Apply committed 82 new rows and the loader confirmed all 84 corpus chunk IDs have `gemini-embedding-001` embeddings. Next, establish exact retrieval scores on questions labeled before running the benchmark.
+
+## Phase 2 corpus loader
+
+Added `scripts/load_vector_corpus.py` and moved the shared PostgreSQL write logic into `src/vector_index.py` for the loader and the two passage exercise. Preview checks existing chunk IDs and model names. Apply embeds only missing passages and commits each batch separately. Four existing tests passed. An offline run with the real corpus files and fake database and embedder verified 84 chunks, two reused, 82 generated and inserted, and zero embedding calls on replay. The live preview timed out connecting to localhost PostgreSQL. Live bulk ingestion remains pending.
+
 ## Phase 2 two passage ranking verified by learner
 
 The learner ran the PostgreSQL ranking exercise. The Pydantic question ranked the Pydantic passage first (cosine distance 0.2835 versus 0.4749). The FastAPI question ranked the FastAPI passage first (0.2134 versus 0.4525). Both matched the expected order. This verifies the reported two passage exercise. Corpus Recall@k and HNSW comparison remain pending.

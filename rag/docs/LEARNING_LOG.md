@@ -1,5 +1,9 @@
 # Learning log — actual progress
 
+## Phase 2 corpus loading build step
+
+The loader uses the existing chunk ID as the lookup key and requires the stored model to match the trial before reusing a vector. It reverses graph entity provenance once and commits each batch so a rerun can skip previously saved work. Offline replay was demonstrated. Next, inspect the live preview and run the corpus load when authorized.
+
 ## Phase 2 two passage ranking completed
 
 The learner posted both ranked pairs from PostgreSQL. The more relevant passage had the lower distance for each question. The exercise demonstrated how cosine distance orders results in SQL. Next, discuss how a labeled set and exact search establish a baseline before evaluating HNSW.
