@@ -1,13 +1,18 @@
 import json
-import os
 from pathlib import Path
 
-import psycopg
 from dotenv import load_dotenv
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
-MODEL_NAME = "gemini-embedding-001"
-DIMENSIONS = 768
+from src.vector_index import (
+    DIMENSIONS,
+    MODEL_NAME,
+    connect,
+    insert_chunk_batch,
+    missing_chunks,
+    source_metadata,
+)
+
 SAMPLES = {
     "chunk_386246ac5358b86f793f": "doc_7a3038a8184f6c10",
     "chunk_9a9fb8b9f57f6d5e0ce2": "doc_96a1dcdf94e2ec17",
@@ -29,61 +34,10 @@ def load_chunk(chunk_id, document_id):
 
 
 def insert_missing_samples(conn, model):
-    existing = dict(conn.execute(
-        """
-        SELECT chunk_id, embedding_model
-        FROM chunk_embeddings
-        WHERE chunk_id = ANY(%s)
-        """,
-        (list(SAMPLES),),
-    ).fetchall())
-    for chunk_id, model_name in existing.items():
-        if model_name != MODEL_NAME:
-            raise ValueError(f"{chunk_id} uses {model_name}; expected {MODEL_NAME}")
-
-    missing = [
-        load_chunk(chunk_id, document_id)
-        for chunk_id, document_id in SAMPLES.items()
-        if chunk_id not in existing
-    ]
-    if not missing:
-        return
-
-    graph = json.loads(Path("data/resolved/corpus.json").read_text(encoding="utf-8"))
-    vectors = model.embed_documents(
-        [chunk["content"] for chunk in missing],
-        task_type="RETRIEVAL_DOCUMENT",
-        output_dimensionality=DIMENSIONS,
-    )
-    for chunk, vector in zip(missing, vectors, strict=True):
-        document_path = Path("data/processed") / f"{chunk['document_id']}.json"
-        document = json.loads(document_path.read_text(encoding="utf-8"))
-        entity_ids = [
-            entity["entity_id"]
-            for entity in graph["entities"]
-            if chunk["chunk_id"] in entity["source_chunk_ids"]
-        ]
-        conn.execute(
-            """
-            INSERT INTO chunk_embeddings (
-                chunk_id, document_id, chunk_index, section_path,
-                document_date, entity_ids, content, embedding, embedding_model
-            )
-            VALUES (%s, %s, %s, %s, %s::date, %s, %s, %s::vector, %s)
-            ON CONFLICT (chunk_id) DO NOTHING
-            """,
-            (
-                chunk["chunk_id"],
-                chunk["document_id"],
-                chunk["chunk_index"],
-                chunk["section_path"],
-                document["published_date"],
-                entity_ids,
-                chunk["content"],
-                json.dumps(vector),
-                MODEL_NAME,
-            ),
-        )
+    chunks = [load_chunk(chunk_id, doc_id) for chunk_id, doc_id in SAMPLES.items()]
+    missing = missing_chunks(conn, chunks)
+    if missing:
+        insert_chunk_batch(conn, model, missing, *source_metadata(missing))
 
 
 def rank_samples(conn, query_vector):
@@ -102,13 +56,7 @@ def main():
     load_dotenv(".env")
     model = GoogleGenerativeAIEmbeddings(model=MODEL_NAME)
 
-    with psycopg.connect(
-        host="127.0.0.1",
-        port=5432,
-        dbname="rag",
-        user="rag",
-        password=os.environ["RAG_POSTGRES_PASSWORD"],
-    ) as conn:
+    with connect() as conn:
         insert_missing_samples(conn, model)
 
         for question in QUESTIONS:

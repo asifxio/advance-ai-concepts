@@ -3,7 +3,7 @@
 ## Current resume snapshot - 2026-12-26
 
 ### Next concrete action
-The learner ran `uv run python -m scripts.inspect_embedding` and both questions ranked the expected passage first. Next, design corpus ingestion and a small set of questions with labeled relevant chunk IDs. Use exact cosine search to establish a retrieval baseline before comparing HNSW.
+The six-question exact baseline over 84 chunks returned mean label Recall@1 = 0.833, @3 = 0.917, and @5 = 1.000. Next, compare HNSW on the same corpus and queries. Measure both recall against the labels and overlap with exact neighbors. The per-question baseline rankings were not supplied.
 
 ### Learning resume point
 The last confirmed numbered lesson remains **Lesson 6 — Neo4j and Graph Persistence**. The learner later practiced Phase 2 embedding/provenance/similarity topics; the latest entry is [LEARNING_LOG.md](LEARNING_LOG.md). The pgvector activation/type-check exercise succeeded. The learner explained a design preference for storing content with vectors; schema trade-offs and independent understanding remain to be assessed. Do not invent a Lesson 7 number or infer mastery.
@@ -11,7 +11,7 @@ The last confirmed numbered lesson remains **Lesson 6 — Neo4j and Graph Persis
 ### Engineering checkpoint
 - Phase 1 graph acceptance is documented as verified: 84 chunks, 83 valid extraction records, 80 entities, 37 typed relationships, and 53 evidence records; replay created no duplicates and quote provenance was checked.
 - The graph writer is `src/graph_insertion/graph_insertion.py` (`write_graph` / `main`); it loads a `ResolvedGraph`, writes entities, typed relationships, and evidence in one Neo4j transaction. The old importer path under `scripts/` is historical documentation and is not the current source path.
-- Phase 2 has one reported 768-dimensional passage embedding, one-passage cosine comparison, and verified pgvector activation. The learner reported creating `chunk_embeddings` in `rag`. The learner reported a successful first insert and readback. Corpus ingestion, retrieval, and evaluation remain pending.
+- Phase 2 has a verified two passage ranking exercise and a learner-confirmed load of 84 passage embeddings in `rag`. Corpus retrieval evaluation remains pending.
 - Current Compose declares local Neo4j and PostgreSQL/pgvector services. Do not print or expose `.env` values. Check actual service/runtime state before relying on it.
 
 ### Session workflow

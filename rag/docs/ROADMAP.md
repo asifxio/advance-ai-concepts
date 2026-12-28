@@ -4,7 +4,7 @@
 
 Phase 1 graph ingestion, replay, and evidence provenance are documented as accepted. Phase 2 is the active milestone. The learner verified pgvector 1.0.0 is installed in database `rag`; a one-passage embedding and two-query cosine comparison have also been reported. Learner accepted storing chunk content beside vectors. The learner reported creating `chunk_embeddings`. The learner reported a successful first insert and readback. Corpus ingestion, retrieval, and evaluation remain outstanding.
 
-**Immediate next action:** design corpus ingestion and label relevant chunks for a small evaluation set. Measure exact cosine Recall@k before comparing HNSW. Keep the existing 768-dimensional configuration for the trial. See [HANDOFF.md](HANDOFF.md) for the recorded two passage result.
+**Immediate next action:** compare HNSW with the six-question exact cosine baseline. Track label recall and agreement with exact neighbors separately. See [HANDOFF.md](HANDOFF.md) for baseline scores.
 
 ## Next milestone - Phase 2
 
