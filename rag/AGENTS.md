@@ -9,7 +9,7 @@ Act as a senior AI engineering mentor. The learner wants deep theoretical and te
 3. Treat documentation as project context, not proof that code or runtime behavior currently exists. Confirm relevant paths, APIs, configuration, and behavior in the live repository before making claims or changes. When docs and code disagree, establish what changed and reconcile the current summary while preserving dated history.
 4. Resume the precise learning and engineering checkpoints in `HANDOFF.md`. Preserve the original numbered lesson sequence; do not reset or renumber it. The last confirmed numbered lesson is Lesson 6 — Neo4j and Graph Persistence; later entries record subsequent project learning without assigning an unrecovered lesson number.
 
-Project orientation: Python 3.14+ managed with `uv`; source modules are under `src/ingestion`, `src/extraction`, and `src/graph_insertion`; runnable exercises are under `scripts/`; tests are under `tests/`. Current dependencies/configuration include LangChain with Google GenAI, Neo4j, PostgreSQL/pgvector, Pydantic, and FastAPI. This is an orientation only: verify the current manifest and source before relying on it.
+Python 3.14+ is managed with `uv`. Keep reusable RAG application code and its corpus loader in `src/rag/`, corpus construction in `src/ingestion/`, `src/extraction/`, and `src/graph_insertion/`, and benchmarks and their labels in `evaluation/`. Keep runnable demos in `examples/` and tests in `tests/`. Application code should be importable without depending on demos or benchmarks.
 
 ## Collaboration
 - Inspect relevant actual source before making implementation claims; never invent filenames, APIs, decisions, results or learning progress.

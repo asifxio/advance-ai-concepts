@@ -1,10 +1,12 @@
+"""Compare two passages using the local vector store."""
+
 import json
 from pathlib import Path
 
 from dotenv import load_dotenv
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
-from src.vector_index import (
+from rag.vector_index import (
     DIMENSIONS,
     MODEL_NAME,
     connect,
@@ -12,6 +14,7 @@ from src.vector_index import (
     missing_chunks,
     source_metadata,
 )
+from rag.vector_retrieval import rank_passages
 
 SAMPLES = {
     "chunk_386246ac5358b86f793f": "doc_7a3038a8184f6c10",
@@ -41,15 +44,7 @@ def insert_missing_samples(conn, model):
 
 
 def rank_samples(conn, query_vector):
-    return conn.execute(
-        """
-        SELECT chunk_id, section_path, embedding <=> %s::vector AS cosine_distance
-        FROM chunk_embeddings
-        WHERE embedding_model = %s AND chunk_id = ANY(%s)
-        ORDER BY cosine_distance, chunk_id
-        """,
-        (json.dumps(query_vector), MODEL_NAME, list(SAMPLES)),
-    ).fetchall()
+    return rank_passages(conn, query_vector, SAMPLES)
 
 
 def main():

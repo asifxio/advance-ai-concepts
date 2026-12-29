@@ -2,11 +2,11 @@
 
 ## Current checkpoint - 2026-12-26
 
-Phase 1 graph ingestion, replay, and evidence provenance are documented as accepted. Phase 2 is the active milestone. The learner verified pgvector 1.0.0 is installed in database `rag`; a one-passage embedding and two-query cosine comparison have also been reported. Learner accepted storing chunk content beside vectors. The learner reported creating `chunk_embeddings`. The learner reported a successful first insert and readback. Corpus ingestion, retrieval, and evaluation remain outstanding.
+Phase 1 graph ingestion, replay, and evidence provenance are complete for the current corpus. The learner signed off on Phase 2 after the code reorganization. Phase 3 routing design is the next milestone.
 
-**Immediate next action:** compare HNSW with the six-question exact cosine baseline. Track label recall and agreement with exact neighbors separately. See [HANDOFF.md](HANDOFF.md) for baseline scores.
+**Immediate next action:** design the Phase 3 query router. Phase 2 met its exit criteria on the local 84-chunk corpus, including the shared ID check, labeled recall, the ef_search sweep, and local latency measurements. See [HANDOFF.md](HANDOFF.md) for the transition.
 
-## Next milestone - Phase 2
+## Completed milestone - Phase 2
 
 **Phase 1 core deliverable verified on 2026-12-13.** Replay created no duplicates across the corpus. Verified quote provenance connects 53 evidence records to original chunks. Use the existing deterministic resolver for this baseline and track embedding-based matching and namespace refinement separately.
 
@@ -14,7 +14,7 @@ Phase 1 graph ingestion, replay, and evidence provenance are documented as accep
 2. Store the original chunk ID, the embedding, and available source metadata in PostgreSQL with pgvector.
 3. Build a semantic retrieval query. Validate shared IDs, then evaluate HNSW retrieval on a labeled set using Recall@k before adding routing.
 
-The immediate extension/type check above precedes these milestones. Phase 2 implementation and retrieval metrics are pending. Earlier roadmap entries below are historical.
+All three steps are complete for the current corpus. Earlier roadmap entries below are historical.
 
 ## Phase 1 core acceptance - 2026-12-13
 

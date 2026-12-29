@@ -1,3 +1,5 @@
+"""Storage operations for the PostgreSQL passage index."""
+
 import json
 import os
 from collections import defaultdict

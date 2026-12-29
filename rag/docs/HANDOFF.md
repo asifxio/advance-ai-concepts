@@ -3,7 +3,11 @@
 ## Current resume snapshot - 2026-12-26
 
 ### Next concrete action
-The six-question exact baseline over 84 chunks returned mean label Recall@1 = 0.833, @3 = 0.917, and @5 = 1.000. Next, compare HNSW on the same corpus and queries. Measure both recall against the labels and overlap with exact neighbors. The per-question baseline rankings were not supplied.
+Phase 2 is closed with learner sign-off for the 84-chunk corpus. The next session starts with the Phase 3 design for graph, vector, and hybrid routing. Keep exact retrieval as the evaluation reference and use `ef_search=10` as the smallest tested setting that reproduced every exact ranking. See [CURRENT_STATUS.md](CURRENT_STATUS.md) for scores and latency.
+
+Reusable retrieval modules and the loader live in `src/rag/`. Benchmarks and labels live in `evaluation/`, and demos live in `examples/`. From the project directory, run `uv run python -m evaluation.compare_hnsw --check-plan` for the index check or `uv run python -m rag.load_vector_corpus` for the corpus preview.
+
+The application vector path can call `rag.vector_retrieval.retrieve_hnsw(conn, query_vector, k=5)` with a query embedding from the same model as the stored passages. The helper returns passage text and provenance for use by the future router.
 
 ### Learning resume point
 The last confirmed numbered lesson remains **Lesson 6 — Neo4j and Graph Persistence**. The learner later practiced Phase 2 embedding/provenance/similarity topics; the latest entry is [LEARNING_LOG.md](LEARNING_LOG.md). The pgvector activation/type-check exercise succeeded. The learner explained a design preference for storing content with vectors; schema trade-offs and independent understanding remain to be assessed. Do not invent a Lesson 7 number or infer mastery.
@@ -11,7 +15,7 @@ The last confirmed numbered lesson remains **Lesson 6 — Neo4j and Graph Persis
 ### Engineering checkpoint
 - Phase 1 graph acceptance is documented as verified: 84 chunks, 83 valid extraction records, 80 entities, 37 typed relationships, and 53 evidence records; replay created no duplicates and quote provenance was checked.
 - The graph writer is `src/graph_insertion/graph_insertion.py` (`write_graph` / `main`); it loads a `ResolvedGraph`, writes entities, typed relationships, and evidence in one Neo4j transaction. The old importer path under `scripts/` is historical documentation and is not the current source path.
-- Phase 2 has a verified two passage ranking exercise and a learner-confirmed load of 84 passage embeddings in `rag`. Corpus retrieval evaluation remains pending.
+- Phase 2 has 84 verified passage rows in `rag`. All 53 saved graph evidence records reference a stored chunk ID. The six-question exact and HNSW evaluation is complete.
 - Current Compose declares local Neo4j and PostgreSQL/pgvector services. Do not print or expose `.env` values. Check actual service/runtime state before relying on it.
 
 ### Session workflow

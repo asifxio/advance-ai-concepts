@@ -1,37 +1,19 @@
+"""Preview or load the saved corpus into the local vector store."""
+
 import argparse
-import json
 from itertools import batched
-from pathlib import Path
 
 from dotenv import load_dotenv
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
-from src.vector_index import (
+from rag.corpus import load_corpus
+from rag.vector_index import (
     MODEL_NAME,
     connect,
     insert_chunk_batch,
     missing_chunks,
     source_metadata,
 )
-
-
-def load_corpus():
-    chunks = []
-    seen = set()
-    for path in sorted(Path("data/chunks").glob("doc_*.jsonl")):
-        with path.open(encoding="utf-8") as file:
-            for line in file:
-                if not line.strip():
-                    continue
-                chunk = json.loads(line)
-                chunk_id = chunk["chunk_id"]
-                if chunk_id in seen:
-                    raise ValueError(f"Duplicate chunk ID: {chunk_id}")
-                seen.add(chunk_id)
-                chunks.append(chunk)
-    if not chunks:
-        raise ValueError("No corpus chunks found. Run from the rag project directory.")
-    return chunks
 
 
 def main():
@@ -72,6 +54,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-# uv run python -m scripts.load_vector_corpus          # Preview
-# uv run python -m scripts.load_vector_corpus --apply  # Embed and insert missing rows

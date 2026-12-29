@@ -9,9 +9,13 @@
 | Source traceability | Verified | Read-only checks matched corpus IDs and typed endpoints in Neo4j and all 53 stored quotes to the source chunks under whitespace normalization |
 | Vector setup | Extension activation and type check verified by learner | Learner reported `CREATE EXTENSION IF NOT EXISTS vector`, a successful `[1,2,3]` cast to `vector(3)`, and `rag, vector, 1.0.0` from `pg_extension` |
 | Vector experiment | Two passage PostgreSQL ranking verified by learner | Both queries ranked the expected passage first. Pydantic distances were 0.2835 and 0.4749. FastAPI distances were 0.2134 and 0.4525. Corpus ingestion and retrieval evaluation remain pending |
+| Application layout | Ready for Phase 3 | Shared corpus, vector storage, and retrieval code is under `src/rag/`. Exact and HNSW benchmarks and labels are under `evaluation/` |
+| Application HNSW retrieval | Verified live | The reusable top-k query used the existing cosine index and returned three ordered hits with passage text and provenance. The router has yet to call it |
 | Later RAG stages | Planned | Routing, answer generation, citation validation, API endpoint, and hybrid-vs-vector evaluation remain future work |
 | Corpus loader | Live corpus load verified by learner | Preview found two reusable rows and 82 missing. Apply inserted 82 and confirmed all 84 corpus chunks have `gemini-embedding-001` embeddings |
 | Exact retrieval baseline | Live seed scores reported by learner | Six questions over 84 chunks. Mean label Recall@1 = 0.833, @3 = 0.917, @5 = 1.000. Per-question rankings were not supplied |
+| Phase 2 exit | Closed with learner sign-off | Verified all 84 source passages and entity lists against PostgreSQL and all 53 saved graph evidence references against stored chunk IDs |
+| HNSW comparison | Verified live on the seed set | At ef_search 10, 20, and 40, HNSW reproduced every exact top-five ranking. Mean Recall@1/@3/@5 was 0.833/0.917/1.000. Median warm local SQL latency was 1.631 ms exact and 1.452/1.304/1.266 ms for the three HNSW settings. Each median used 30 SQL round trips |
 
 Learning continuity: Lesson 6 remains the last confirmed numbered lesson; subsequent Phase 2 learning is recorded without inventing a Lesson 7. The learner completed the pgvector activation/type check and selected storing chunk text with vectors. Understanding of the schema trade-offs remains to be assessed. See [HANDOFF.md](HANDOFF.md) for the exact next step. Earlier dated checkpoints below are historical.
 
