@@ -1,5 +1,9 @@
 # Implementation log
 
+## Application and evaluation layout reorganized
+
+Moved exact and HNSW evaluation and the seed labels into `evaluation/`. Reusable corpus, vector storage, graph/vector retrieval, and the loader command now live in `src/rag/`. Moved graph and vector demos into `examples/` and removed the old `scripts/` wrappers at the learner's request. The four existing tests passed. Live PostgreSQL checks verified the relocated HNSW plan check, loader preview for 84 reusable rows, and vector retrieval. The local Neo4j port refused a connection during verification, so graph query delegation and the demo's empty result path were checked offline.
+
 ## Phase 2 acceptance
 
 Compared all 84 PostgreSQL rows with the saved source passages and resolved entity lists. All 53 evidence references in the resolved graph pointed to a stored chunk ID. The benchmark shared one query embedding across search modes and measured five warm SQL round trips per question per mode, excluding Gemini and EXPLAIN. Median latency in milliseconds was 1.631 exact, 1.452 at ef_search 10, 1.304 at 20, and 1.266 at 40. HNSW matched every exact top-five ranking at all three settings. Mean label Recall@1/@3/@5 was 0.833/0.917/1.000. Four existing tests passed.

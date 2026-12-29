@@ -8,12 +8,14 @@
 | Extraction | `src.extraction.run_extraction` | One JSONL per document in `data/extractions/`. Up to six uncached chunks per request by default. Per-chunk validation, cache, and one grouped validation retry |
 | Resolution | `src.extraction.run_resolution` | One shared deterministic resolver combines the valid records into `data/resolved/corpus.json` |
 | Persistence | `src/graph_insertion/graph_insertion.py` (`write_graph`, `main`) | Loads a `ResolvedGraph`; writes entity nodes, typed relationships, and evidence nodes in one Neo4j transaction |
-| Sample lookup | `scripts/read_graph_evidence.py` | Parameterized read query for outgoing `PROVIDES` edges and source quotes |
-| Embedding experiment | `scripts/inspect_embedding.py` | Inserts either missing sample passage and ranks the two stored passages for two questions |
-| Vector corpus loader | `scripts/load_vector_corpus.py`, `src/vector_index.py` | Combines saved chunks, document dates, and graph entity IDs. The learner confirmed a corpus load of 84 rows with two rows reused and 82 inserted |
-| PostgreSQL | `docker-compose.yml`; setup evidence in `IMPLEMENTATION_LOG.md` | PostgreSQL 16/pgvector 1.0.0 is configured; learner verified the extension and reported creating `chunk_embeddings` in `rag`. The learner reported a successful first insert and readback. Corpus ingestion and retrieval implementation remain pending |
+| Graph lookup | `src/rag/graph_retrieval.py`, demonstrated by `examples/read_graph_evidence.py` | Parameterized read query for outgoing `PROVIDES` edges and source quotes |
+| Embedding experiment | `examples/inspect_embedding.py` | Inserts either missing sample passage and ranks the two stored passages for two questions |
+| Vector corpus loader | `src/rag/load_vector_corpus.py`, `src/rag/corpus.py`, `src/rag/vector_index.py` | Combines saved chunks, document dates, and graph entity IDs. The learner confirmed a corpus load of 84 rows with two rows reused and 82 inserted |
+| Vector retrieval | `src/rag/vector_retrieval.py` | Ranks selected passages by cosine distance. The embedding demo calls this helper |
+| PostgreSQL | `docker-compose.yml` and `chunk_embeddings` | PostgreSQL 16 with pgvector 1.0.0 stores the 84 corpus passage vectors and their metadata |
+| Retrieval evaluation | `evaluation/` | Exact cosine baseline, HNSW comparison, and six questions with labeled chunk IDs |
 
-The recorded Phase 1 acceptance check matched all 80 corpus entity IDs, 37 typed edges and 53 quotes against Neo4j and source chunks. The original chunk ID is the intended join between graph evidence and vector rows. PostgreSQL connectivity and extension activation plus a single passage/query embedding experiment are recorded, but a persisted vector path, routing, grounded answer generation, API, and evaluation remain unimplemented.
+Phase 1 verified the graph against Neo4j and the source chunks. Phase 2 verified the vector path and shared chunk IDs. Examples and evaluation import reusable application modules from `src/rag/`. Benchmark scoring and query plan controls stay in `evaluation/`. Routing, grounded answers, and the API are future phases.
 
 ## Phase 1 batched extraction - 2026-12-12
 

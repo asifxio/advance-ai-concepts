@@ -6,8 +6,8 @@ from time import perf_counter
 from dotenv import load_dotenv
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
-from scripts.load_vector_corpus import load_corpus
-from src.vector_index import DIMENSIONS, MODEL_NAME, connect, missing_chunks
+from rag.corpus import load_corpus
+from rag.vector_index import DIMENSIONS, MODEL_NAME, connect, missing_chunks
 
 CUTOFFS = (1, 3, 5)
 TIMED_REPEATS = 5
@@ -47,7 +47,8 @@ def rank_corpus(conn, query_vector, corpus_ids, *, timings=None):
 
 
 def load_evaluation():
-    cases = json.loads(Path("data/evaluation/exact_retrieval_seed.json").read_text(encoding="utf-8"))
+    seed_path = Path(__file__).with_name("exact_retrieval_seed.json")
+    cases = json.loads(seed_path.read_text(encoding="utf-8"))
     chunks = load_corpus()
     corpus_ids = [chunk["chunk_id"] for chunk in chunks]
     corpus_id_set = set(corpus_ids)

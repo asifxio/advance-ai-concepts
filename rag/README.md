@@ -4,9 +4,29 @@
 
 The core Phase 1 graph pipeline is verified on three documents. Extraction processed **84 chunks** and accepted **83 records**. The resulting Neo4j corpus contains **80 entities, 37 typed relationships, and 53 supporting quotes**. Importing the same corpus again created zero new graph records.
 
-Phase 2 is in progress. The learner verified pgvector 1.0.0 is installed in `rag` and accepts a `vector(3)` value. A single-passage embedding and similarity exercise has been reported. The learner chose to store original chunk content alongside vectors; schema, corpus ingestion, retrieval, and evaluation are still pending.
+Phase 2 is complete for the local 84-chunk corpus. Exact and HNSW retrieval were evaluated on six labeled questions.
 
-**Next:** design the vector row contract around original chunk IDs, chunk content, metadata, and embeddings. See the [handoff](docs/HANDOFF.md), [current status](docs/CURRENT_STATUS.md), and [roadmap](docs/ROADMAP.md).
+Phase 3 starts with designing the query router. See the [handoff](docs/HANDOFF.md), [current status](docs/CURRENT_STATUS.md), and [roadmap](docs/ROADMAP.md).
+
+## Code layout
+
+| Directory | Responsibility |
+|---|---|
+| `src/rag/` | Reusable corpus reader, vector storage, retrieval helpers, and corpus load command |
+| `src/ingestion/`, `src/extraction/`, `src/graph_insertion/` | Pipeline for building the corpus and knowledge graph |
+| `evaluation/` | Exact retrieval, HNSW comparison, and relevance labels |
+| `examples/` | Runnable graph and vector retrieval demos |
+| `tests/` | Automated tests |
+
+Run the evaluation commands from this project directory:
+
+```powershell
+uv run python -m evaluation.evaluate_exact_retrieval
+uv run python -m evaluation.compare_hnsw --check-plan
+uv run python -m evaluation.compare_hnsw
+```
+
+Run the loader preview with `uv run python -m rag.load_vector_corpus`. The two demos run as `uv run python -m examples.inspect_embedding` and `uv run python -m examples.read_graph_evidence`.
 
 The migration notes below are historical.
 

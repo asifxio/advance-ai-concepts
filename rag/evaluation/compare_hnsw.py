@@ -5,14 +5,14 @@ from statistics import mean, median
 from dotenv import load_dotenv
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
-from scripts.evaluate_exact_retrieval import (
+from evaluation.evaluate_exact_retrieval import (
     CUTOFFS,
     fetch_ranked,
     load_evaluation,
     rank_corpus,
     recall_at_k,
 )
-from src.vector_index import DIMENSIONS, MODEL_NAME, connect, missing_chunks
+from rag.vector_index import DIMENSIONS, MODEL_NAME, connect, missing_chunks
 
 INDEX_NAME = "chunk_embeddings_cosine_hnsw_idx"
 CREATE_INDEX = """
@@ -128,9 +128,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-"""
-uv run python -m scripts.compare_hnsw --create-index
-uv run python -m scripts.compare_hnsw
-"""

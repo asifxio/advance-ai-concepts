@@ -3,7 +3,9 @@
 ## Current resume snapshot - 2026-12-26
 
 ### Next concrete action
-Phase 2 is complete for the 84-chunk corpus. Next, design Phase 3 routing around graph, vector, and hybrid requests. Keep exact retrieval as the evaluation reference and use `ef_search=10` as the smallest tested setting that reproduced every exact ranking. See [CURRENT_STATUS.md](CURRENT_STATUS.md) for scores and latency.
+Phase 2 is closed with learner sign-off for the 84-chunk corpus. The next session starts with the Phase 3 design for graph, vector, and hybrid routing. Keep exact retrieval as the evaluation reference and use `ef_search=10` as the smallest tested setting that reproduced every exact ranking. See [CURRENT_STATUS.md](CURRENT_STATUS.md) for scores and latency.
+
+Reusable retrieval modules and the loader live in `src/rag/`. Benchmarks and labels live in `evaluation/`, and demos live in `examples/`. From the project directory, run `uv run python -m evaluation.compare_hnsw --check-plan` for the index check or `uv run python -m rag.load_vector_corpus` for the corpus preview.
 
 ### Learning resume point
 The last confirmed numbered lesson remains **Lesson 6 — Neo4j and Graph Persistence**. The learner later practiced Phase 2 embedding/provenance/similarity topics; the latest entry is [LEARNING_LOG.md](LEARNING_LOG.md). The pgvector activation/type-check exercise succeeded. The learner explained a design preference for storing content with vectors; schema trade-offs and independent understanding remain to be assessed. Do not invent a Lesson 7 number or infer mastery.

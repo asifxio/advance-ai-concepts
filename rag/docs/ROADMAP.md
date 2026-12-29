@@ -2,7 +2,7 @@
 
 ## Current checkpoint - 2026-12-26
 
-Phase 1 graph ingestion, replay, and evidence provenance are complete for the current corpus. Phase 2 is complete and Phase 3 is the next milestone.
+Phase 1 graph ingestion, replay, and evidence provenance are complete for the current corpus. The learner signed off on Phase 2 after the code reorganization. Phase 3 routing design is the next milestone.
 
 **Immediate next action:** design the Phase 3 query router. Phase 2 met its exit criteria on the local 84-chunk corpus, including the shared ID check, labeled recall, the ef_search sweep, and local latency measurements. See [HANDOFF.md](HANDOFF.md) for the transition.
 
