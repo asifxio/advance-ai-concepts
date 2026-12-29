@@ -10,6 +10,7 @@
 | Vector setup | Extension activation and type check verified by learner | Learner reported `CREATE EXTENSION IF NOT EXISTS vector`, a successful `[1,2,3]` cast to `vector(3)`, and `rag, vector, 1.0.0` from `pg_extension` |
 | Vector experiment | Two passage PostgreSQL ranking verified by learner | Both queries ranked the expected passage first. Pydantic distances were 0.2835 and 0.4749. FastAPI distances were 0.2134 and 0.4525. Corpus ingestion and retrieval evaluation remain pending |
 | Application layout | Ready for Phase 3 | Shared corpus, vector storage, and retrieval code is under `src/rag/`. Exact and HNSW benchmarks and labels are under `evaluation/` |
+| Application HNSW retrieval | Verified live | The reusable top-k query used the existing cosine index and returned three ordered hits with passage text and provenance. The router has yet to call it |
 | Later RAG stages | Planned | Routing, answer generation, citation validation, API endpoint, and hybrid-vs-vector evaluation remain future work |
 | Corpus loader | Live corpus load verified by learner | Preview found two reusable rows and 82 missing. Apply inserted 82 and confirmed all 84 corpus chunks have `gemini-embedding-001` embeddings |
 | Exact retrieval baseline | Live seed scores reported by learner | Six questions over 84 chunks. Mean label Recall@1 = 0.833, @3 = 0.917, @5 = 1.000. Per-question rankings were not supplied |

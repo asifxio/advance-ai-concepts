@@ -7,6 +7,8 @@ Phase 2 is closed with learner sign-off for the 84-chunk corpus. The next sessio
 
 Reusable retrieval modules and the loader live in `src/rag/`. Benchmarks and labels live in `evaluation/`, and demos live in `examples/`. From the project directory, run `uv run python -m evaluation.compare_hnsw --check-plan` for the index check or `uv run python -m rag.load_vector_corpus` for the corpus preview.
 
+The application vector path can call `rag.vector_retrieval.retrieve_hnsw(conn, query_vector, k=5)` with a query embedding from the same model as the stored passages. The helper returns passage text and provenance for use by the future router.
+
 ### Learning resume point
 The last confirmed numbered lesson remains **Lesson 6 — Neo4j and Graph Persistence**. The learner later practiced Phase 2 embedding/provenance/similarity topics; the latest entry is [LEARNING_LOG.md](LEARNING_LOG.md). The pgvector activation/type-check exercise succeeded. The learner explained a design preference for storing content with vectors; schema trade-offs and independent understanding remain to be assessed. Do not invent a Lesson 7 number or infer mastery.
 

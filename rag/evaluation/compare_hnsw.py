@@ -13,6 +13,7 @@ from evaluation.evaluate_exact_retrieval import (
     recall_at_k,
 )
 from rag.vector_index import DIMENSIONS, MODEL_NAME, connect, missing_chunks
+from rag.vector_retrieval import configure_hnsw_search
 
 INDEX_NAME = "chunk_embeddings_cosine_hnsw_idx"
 CREATE_INDEX = """
@@ -37,12 +38,7 @@ def plan_nodes(plan):
 def rank_hnsw(conn, query_vector, corpus_ids, ef_search, *, check_plan_only=False, timings=None):
     params = (MODEL_NAME, corpus_ids, json.dumps(query_vector), max(CUTOFFS))
     with conn.transaction():
-        # A primary-key scan followed by a sort can still win on this tiny corpus.
-        conn.execute("SET LOCAL enable_indexscan = on")
-        conn.execute("SET LOCAL enable_seqscan = off")
-        conn.execute("SET LOCAL enable_bitmapscan = off")
-        conn.execute("SET LOCAL enable_sort = off")
-        conn.execute("SELECT set_config('hnsw.ef_search', %s, true)", (str(ef_search),))
+        configure_hnsw_search(conn, ef_search)
         plan = conn.execute("EXPLAIN (FORMAT JSON) " + RANK_HNSW, params).fetchone()[0]
         nodes = list(plan_nodes(plan[0]["Plan"]))
         if not any(node.get("Index Name") == INDEX_NAME for node in nodes):

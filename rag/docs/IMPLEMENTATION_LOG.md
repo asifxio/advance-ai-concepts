@@ -1,5 +1,9 @@
 # Implementation log
 
+## Reusable application HNSW retrieval
+
+Added `retrieve_hnsw` in `src/rag/vector_retrieval.py`. It validates the query vector and search settings, returns typed passage records, and rolls back its local planner settings when the read finishes. The evaluation runner shares the planner configuration while retaining the benchmarks and metrics in `evaluation/`. A live read using a saved embedding confirmed the HNSW plan, top-three order, passage metadata, and settings isolation inside an existing transaction. Four existing tests passed.
+
 ## Application and evaluation layout reorganized
 
 Moved exact and HNSW evaluation and the seed labels into `evaluation/`. Reusable corpus, vector storage, graph/vector retrieval, and the loader command now live in `src/rag/`. Moved graph and vector demos into `examples/` and removed the old `scripts/` wrappers at the learner's request. The four existing tests passed. Live PostgreSQL checks verified the relocated HNSW plan check, loader preview for 84 reusable rows, and vector retrieval. The local Neo4j port refused a connection during verification, so graph query delegation and the demo's empty result path were checked offline.

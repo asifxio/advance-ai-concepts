@@ -11,7 +11,7 @@
 | Graph lookup | `src/rag/graph_retrieval.py`, demonstrated by `examples/read_graph_evidence.py` | Parameterized read query for outgoing `PROVIDES` edges and source quotes |
 | Embedding experiment | `examples/inspect_embedding.py` | Inserts either missing sample passage and ranks the two stored passages for two questions |
 | Vector corpus loader | `src/rag/load_vector_corpus.py`, `src/rag/corpus.py`, `src/rag/vector_index.py` | Combines saved chunks, document dates, and graph entity IDs. The learner confirmed a corpus load of 84 rows with two rows reused and 82 inserted |
-| Vector retrieval | `src/rag/vector_retrieval.py` | Ranks selected passages by cosine distance. The embedding demo calls this helper |
+| Vector retrieval | `src/rag/vector_retrieval.py` | `retrieve_hnsw` accepts a query embedding and returns up to k passages with text, document and graph identifiers, and cosine distance. The embedding demo still uses the selected passage lookup |
 | PostgreSQL | `docker-compose.yml` and `chunk_embeddings` | PostgreSQL 16 with pgvector 1.0.0 stores the 84 corpus passage vectors and their metadata |
 | Retrieval evaluation | `evaluation/` | Exact cosine baseline, HNSW comparison, and six questions with labeled chunk IDs |
 
