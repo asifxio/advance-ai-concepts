@@ -1,5 +1,17 @@
 # Implementation log
 
+## Phase 2 acceptance
+
+Compared all 84 PostgreSQL rows with the saved source passages and resolved entity lists. All 53 evidence references in the resolved graph pointed to a stored chunk ID. The benchmark shared one query embedding across search modes and measured five warm SQL round trips per question per mode, excluding Gemini and EXPLAIN. Median latency in milliseconds was 1.631 exact, 1.452 at ef_search 10, 1.304 at 20, and 1.266 at 40. HNSW matched every exact top-five ranking at all three settings. Mean label Recall@1/@3/@5 was 0.833/0.917/1.000. Four existing tests passed.
+
+## Phase 2 HNSW plan fix and live comparison
+
+The learner created the cosine index, but the original planner settings allowed a fallback plan. The runner now discourages bitmap scans and explicit sorts for the HNSW transaction, prints the fallback plan steps on failure, and offers `--check-plan` without provider calls. Both the live plan check and the full comparison passed at ef_search 10, 20, and 40. On all six questions, each setting returned the same ordered top five as exact search. Mean label recall was 0.833, 0.917, and 1.000 at cutoffs 1, 3, and 5, with exact overlap of 1.000 throughout. Four existing tests passed and offline checks exercised the plan-only and fallback diagnostic paths.
+
+## Phase 2 HNSW comparison prepared
+
+Added `scripts/compare_hnsw.py` with a separate index creation command and a comparison at ef_search 10, 20, and 40. Both retrieval paths reuse the same query embedding for each question. EXPLAIN guards against recording a fallback scan as HNSW. Four existing tests passed. Offline checks verified the plan guard, query vector reuse, and separate label recall and exact overlap calculations. Live index creation and evaluation are pending.
+
 ## Phase 2 exact retrieval scores reported by learner
 
 The learner reported mean Recall@1 = 0.833, Recall@3 = 0.917, and Recall@5 = 1.000 for the six seed questions. These are aggregate scores against the seed labels for the 84 chunk corpus. Per-question ranks and latency were not provided. HNSW comparison remains pending.

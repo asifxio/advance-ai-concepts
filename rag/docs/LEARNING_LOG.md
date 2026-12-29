@@ -1,5 +1,17 @@
 # Learning log — actual progress
 
+## Phase 2 closeout
+
+Completed the engineering acceptance checks for shared IDs, labeled recall, HNSW overlap, and warm SQL latency. The learner verified the earlier corpus load and exact scores. The assistant ran the closing comparison and provenance check. Broader independent understanding remains unassessed. Next learning step is to distinguish the question types handled by each Phase 3 retrieval route.
+
+## Phase 2 HNSW planner behavior
+
+The learner reported successful index creation followed by the planner guard rejecting the query. Adding transaction scoped planner settings allowed live verification of the HNSW plan. All tested settings agreed with exact search on the small seed set. Next, discuss why identical rankings at 84 chunks do not establish a production setting or a latency result.
+
+## Phase 2 HNSW comparison build step
+
+Prepared a comparison that varies how many candidates HNSW considers during search. It reports recall against the human labels and overlap with exact cosine neighbors at each cutoff. The local index and live scores are pending. Next, compare the ranked lists and see whether changing ef_search affects either score on this corpus.
+
 ## Phase 2 exact retrieval baseline completed
 
 The learner reported the three live recall scores. At rank one, the score reached the maximum possible for four questions with one label and two with two labels. One secondary label remained outside the top three and all labels appeared in the top five. Next, distinguish label recall from agreement with exact neighbors in the HNSW comparison.

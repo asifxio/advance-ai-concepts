@@ -1,5 +1,9 @@
 # Decisions
 
+## Phase 2 HNSW setting for the current corpus
+
+Use ef_search 10 as the local evaluation starting point. It was the smallest tested setting and matched every exact top-five result on the six labeled questions. Settings 20 and 40 recovered the same neighbors. The latency measurements are from a single small local run, so repeat the sweep if the corpus or workload changes.
+
 ## Phase 2 store chunk text with its embedding - 2026-12-26
 
 **Status: accepted by learner for the Phase 2 project design.** Store the original chunk content alongside its embedding and chunk metadata in PostgreSQL. Rationale: a successful vector search should be able to return the retrieved passage directly, without an additional lookup into the JSONL chunk files. Keep the stable original `chunk_id` so vector results still join to Neo4j evidence and citations.
