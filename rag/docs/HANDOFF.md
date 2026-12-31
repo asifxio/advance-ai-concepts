@@ -1,5 +1,9 @@
 # Handoff — resume existing project
 
+## Phase 3 kickoff — 2026-12-31
+
+Routing design introduced. Resume by reviewing the learner's route labels for a definition, a relationship lookup, and a question that needs both. Build a small labeled evaluation set next, then agree on the classifier output and fallback before wiring retrieval. The existing graph reader performs a name-based PROVIDES lookup, and the HNSW retriever returns chunk text and provenance. No router was implemented or run. See [LEARNING_LOG.md](LEARNING_LOG.md) and [DECISIONS.md](DECISIONS.md). The snapshot below records the Phase 2 closeout.
+
 ## Current resume snapshot - 2026-12-26
 
 ### Next concrete action

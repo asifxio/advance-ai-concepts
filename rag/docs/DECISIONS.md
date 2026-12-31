@@ -1,5 +1,9 @@
 # Decisions
 
+## Phase 3 routing contract — proposed 2026-12-31
+
+Use a few-shot classifier with a validated graph/vector/hybrid enum. Use hybrid for questions needing both evidence types and as the fallback for low-confidence or invalid classifier output. Preserve the reason for choosing hybrid in the routing log. Graph execution resolves mentions to node IDs and uses reviewed parameterized templates. The current reader covers name-based PROVIDES lookups only. Preserve evidence and provenance when grouping results by chunk ID across backends. Evaluate routing on labeled questions and test each retriever independently. A deterministic baseline can expose ambiguous labels before introducing a model. Confidence policy and initial template coverage are open.
+
 ## Application and evaluation layout
 
 Keep reusable corpus, vector storage, retrieval code, and the corpus loading command in `src/rag/`. Keep benchmarks, metrics, and seed labels in `evaluation/`, and demos in `examples/`. These modules provide the current entry points and supersede the historical `scripts/` layout.

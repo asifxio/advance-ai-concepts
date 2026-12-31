@@ -1,5 +1,9 @@
 # Learning log — actual progress
 
+## Phase 3 kickoff — 2026-12-31
+
+Introduced graph, vector, and hybrid routing using relationship, definition, and mixed questions about the current corpus. First exercise: label examples by the evidence needed to answer them. Learner reasoning and exercise results are pending. Next, review those labels and turn them into a small router evaluation set. No numbered lesson assigned.
+
 ## Phase 2 closeout
 
 Completed the engineering acceptance checks for shared IDs, labeled recall, HNSW overlap, and warm SQL latency. The learner verified the earlier corpus load and exact scores. The assistant ran the closing comparison and provenance check. Broader independent understanding remains unassessed. Next learning step is to distinguish the question types handled by each Phase 3 retrieval route.

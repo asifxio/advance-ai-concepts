@@ -69,3 +69,5 @@ def rank_passages(conn, query_vector, chunk_ids):
         """,
         (json.dumps(query_vector), MODEL_NAME, list(chunk_ids)),
     ).fetchall()
+
+

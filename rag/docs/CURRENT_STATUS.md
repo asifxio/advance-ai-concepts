@@ -1,5 +1,9 @@
 # Current status
 
+## Phase 3 design checkpoint — 2026-12-31
+
+Routing design started. The proposed contract is recorded in [DECISIONS.md](DECISIONS.md). Router implementation and evaluation are pending. The graph reader currently supports name-based PROVIDES lookups. The Phase 2 implementation checkpoint follows.
+
 ## Current implementation and learning checkpoint - 2026-12-26
 
 | Area | Status | Evidence |
