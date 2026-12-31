@@ -1,0 +1,144 @@
+{
+  "calibration": [
+    {
+      "id": "pydantic-construct",
+      "question": "How can I create a Pydantic model from trusted data and skip validation?",
+      "expected_route": "vector",
+      "rationale": "The documentation explains how and when to use model_construct().",
+      "vector_chunk_ids": ["chunk_03e1a40588f03235d6eb", "chunk_72a3cc0f10333ec9eeaf"]
+    },
+    {
+      "id": "model-validate-membership-chain",
+      "question": "How is model_validate connected to Pydantic in the saved graph?",
+      "expected_route": "graph",
+      "rationale": "The requested path must trace both directed membership edges through BaseModel.",
+      "graph": {
+        "expected_outcome": "evidence",
+        "paths": [["rel_eefaef55ec8a4d7238cf20e7", "rel_1e7efca3ec5cb0e35045de68"]]
+      }
+    },
+    {
+      "id": "pydantic-validation-and-bypass",
+      "question": "Which component handles Pydantic validation, and how can I create a model from trusted data without invoking validation?",
+      "expected_route": "hybrid",
+      "rationale": "The validation dependency is a graph relation and the model_construct() instructions are prose and code examples.",
+      "graph": {
+        "expected_outcome": "evidence",
+        "paths": [["rel_6a91069b408750b735e1ddd8"]]
+      },
+      "vector_chunk_ids": ["chunk_03e1a40588f03235d6eb", "chunk_72a3cc0f10333ec9eeaf"]
+    }
+  ],
+  "held_out": [
+    {
+      "id": "pydantic-classvar",
+      "question": "How do I declare a Pydantic class attribute so it is excluded from the instance fields?",
+      "expected_route": "vector",
+      "rationale": "The documentation explains how typing.ClassVar affects model fields and provides an example.",
+      "vector_chunk_ids": ["chunk_76e40fbcd21e7e6d42c4"]
+    },
+    {
+      "id": "fastapi-dependency-async",
+      "question": "Can an async FastAPI endpoint use a synchronous dependency and can a synchronous endpoint use an async dependency?",
+      "expected_route": "vector",
+      "rationale": "A documentation passage explains the allowed combinations of synchronous and asynchronous functions.",
+      "vector_chunk_ids": ["chunk_7113fdf64bc1c49db14d"]
+    },
+    {
+      "id": "fastapi-request-docs",
+      "question": "Where do Pydantic request body schemas appear in FastAPI's generated documentation?",
+      "expected_route": "vector",
+      "rationale": "The request body documentation explains how the model schema appears in OpenAPI and the interactive docs.",
+      "vector_chunk_ids": ["chunk_84adb8fcc80be360471b", "chunk_155302b3fab09ad74c74"]
+    },
+    {
+      "id": "configdict-direct-membership",
+      "question": "In the saved graph, which library does ConfigDict belong to directly?",
+      "expected_route": "graph",
+      "rationale": "A single outgoing BELONGS_TO edge identifies the library.",
+      "graph": {
+        "expected_outcome": "evidence",
+        "paths": [["rel_d4bed8daea3613197c3473f8"]]
+      }
+    },
+    {
+      "id": "intitem-inheritance-chain",
+      "question": "What inheritance chain connects IntItem to Pydantic's BaseModel in the saved graph?",
+      "expected_route": "graph",
+      "rationale": "The directed EXTENDS path goes through ItemBase before reaching BaseModel in the pydantic namespace.",
+      "graph": {
+        "expected_outcome": "evidence",
+        "paths": [["rel_c08713a14ece774d9c6cd8ab", "rel_da36b8c11e19c82a1b7a3cfd"]]
+      }
+    },
+    {
+      "id": "fastapi-create-update-shared-model",
+      "question": "Which model do the create_item and update_item examples both use according to the saved graph?",
+      "expected_route": "graph",
+      "rationale": "Comparing the outgoing USES edges requires matching both examples to the same resolved target.",
+      "graph": {
+        "expected_outcome": "evidence",
+        "paths": [
+          ["rel_8bee9326b2a050f24db07f16"],
+          ["rel_375d1b321f055a3b37a573c6"]
+        ]
+      }
+    },
+    {
+      "id": "pydantic-direct-membership-count",
+      "question": "How many distinct BELONGS_TO edges point directly to Pydantic in the saved graph?",
+      "expected_route": "graph",
+      "rationale": "The count is over distinct incoming relationships in the current graph. Both edges cite the same chunk.",
+      "graph": {
+        "expected_outcome": "evidence",
+        "paths": [
+          ["rel_1e7efca3ec5cb0e35045de68"],
+          ["rel_d4bed8daea3613197c3473f8"]
+        ],
+        "distinct_relationship_count": 2
+      }
+    },
+    {
+      "id": "fastapi-update-model-and-parameter-sources",
+      "question": "Which request model does update_item use in the saved graph, and how does FastAPI recognize its body, path, and query parameters?",
+      "expected_route": "hybrid",
+      "rationale": "A USES edge identifies Item. The passage explains how annotations and the route template determine where the parameters come from.",
+      "graph": {
+        "expected_outcome": "evidence",
+        "paths": [["rel_375d1b321f055a3b37a573c6"]]
+      },
+      "vector_chunk_ids": ["chunk_a39086a354f657b02e82"]
+    },
+    {
+      "id": "pydantic-pets-root-and-serialization",
+      "question": "Which root model does the saved graph link Pets to by inheritance, and what JSON shape does the tutorial show when serializing Pets?",
+      "expected_route": "hybrid",
+      "rationale": "The EXTENDS edge links Pets to RootModel. The tutorial passage shows that model_dump_json() produces a JSON array.",
+      "graph": {
+        "expected_outcome": "evidence",
+        "paths": [["rel_e76d84132e34f1d0c3716748"]]
+      },
+      "vector_chunk_ids": ["chunk_28c8442bb4a41edee9df"]
+    },
+    {
+      "id": "unqualified-basemodel-membership",
+      "question": "Which symbols directly belong to BaseModel in the saved graph?",
+      "expected_route": "graph",
+      "rationale": "The question asks for graph membership. The unqualified name matches BaseModel nodes in two namespaces, so there is no unique lookup target.",
+      "graph": {
+        "expected_outcome": "ambiguous_entity",
+        "candidate_entity_ids": ["entity_8f3a576cc2f88f827f5ea9fe", "entity_9e190f61f3b9988beaecda92"]
+      }
+    },
+    {
+      "id": "fastapi-unsupported-provides",
+      "question": "Which entities does FastAPI provide according to a PROVIDES edge in the saved graph?",
+      "expected_route": "graph",
+      "rationale": "The requested edge is graph-shaped. PROVIDES is outside the planned coverage of the phase's router and is absent from the saved corpus.",
+      "graph": {
+        "expected_outcome": "unsupported_template",
+        "requested_relationship_type": "PROVIDES"
+      }
+    }
+  ]
+}

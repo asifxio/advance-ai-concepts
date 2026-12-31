@@ -1,8 +1,14 @@
 # Learning log — actual progress
 
+## Phase 3 routing labels — 2026-12-31
+
+The learner assigned vector to the `model_construct()` question, graph to the `model_validate` path, and hybrid to the mixed validation question. These are the three calibration entries in the [routing seed](../evaluation/routing_seed.json). The held-out set separates expected route from graph outcome. For example, an unqualified `BaseModel` question still calls for graph evidence even though two saved nodes match the name. The learner demonstrated route selection on the three exercise prompts. Ability to explain classification fallback remains to be assessed in Task 2. No numbered lesson assigned.
+
 ## Phase 3 kickoff — 2026-12-31
 
 Introduced graph, vector, and hybrid routing using relationship, definition, and mixed questions about the current corpus. First exercise: label examples by the evidence needed to answer them. Learner reasoning and exercise results are pending. Next, review those labels and turn them into a small router evaluation set. No numbered lesson assigned.
+
+Prepared three [draft exercise questions](../tasks/plan.md#first-exercise) using the existing `model_construct()` labels, the two edges from `model_validate` to Pydantic through `BaseModel`, and the `USES` edge to `pydantic-core`. The same chunk supports both edges in the two-hop example. The next exercise is to explain why each evidence shape fits its route and how hybrid can preserve graph and passage evidence even when the chunk ID is shared. Learner labels and understanding remain unassessed.
 
 ## Phase 2 closeout
 

@@ -1,5 +1,9 @@
 # Implementation log
 
+## Phase 3 routing seed verified offline — 2026-12-31
+
+Added `evaluation/routing_seed.json` with three calibration and 11 held-out questions. An inline check using `.venv/Scripts/python.exe` parsed the JSON and verified distinct question IDs and text, split and route counts, nine saved relationship IDs and their direction, and 14 referenced chunk IDs. It checked the source quotes, the two-edge aggregation, the two namespaced `BaseModel` candidates, the absence of `PROVIDES` edges, and shared chunk IDs in both held-out hybrid cases. The first run identified an incorrect `Pets` relationship ID. The full check passed after correcting it. No model or database calls were made. Next is the classifier contract and offline fallback checks.
+
 ## Reusable application HNSW retrieval
 
 Added `retrieve_hnsw` in `src/rag/vector_retrieval.py`. It validates the query vector and search settings, returns typed passage records, and rolls back its local planner settings when the read finishes. The evaluation runner shares the planner configuration while retaining the benchmarks and metrics in `evaluation/`. A live read using a saved embedding confirmed the HNSW plan, top-three order, passage metadata, and settings isolation inside an existing transaction. Four existing tests passed.

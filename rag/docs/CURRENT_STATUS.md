@@ -2,7 +2,7 @@
 
 ## Phase 3 design checkpoint — 2026-12-31
 
-Routing design started. The proposed contract is recorded in [DECISIONS.md](DECISIONS.md). Router implementation and evaluation are pending. The graph reader currently supports name-based PROVIDES lookups. The Phase 2 implementation checkpoint follows.
+Phase 3 Task 1 is complete. The [routing seed](../evaluation/routing_seed.json) contains three learner-labeled calibration questions and 11 held-out questions with offline-verified evidence. Task 2 is the validated classifier in the [task checklist](../tasks/todo.md). The current graph reader supports name-based `PROVIDES` lookups, and the saved corpus contains no edges of that type. Router implementation and runtime evaluation are pending. The Phase 2 implementation checkpoint follows.
 
 ## Current implementation and learning checkpoint - 2026-12-26
 

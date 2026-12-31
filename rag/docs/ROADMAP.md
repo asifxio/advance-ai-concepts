@@ -4,6 +4,8 @@
 
 Label a small set of real questions by evidence needs, define the validated routing decision and fallback, then connect the graph and vector paths. Keep exact vector retrieval as the evaluation reference. Verify each retrieval path independently and log end-to-end routing outcomes for Phase 5.
 
+The [implementation plan](../tasks/plan.md) and [task checklist](../tasks/todo.md) track this work. Task 1 is complete with an offline-verified [routing seed](../evaluation/routing_seed.json). Next, implement the validated classifier and test fallback with fake outputs before wiring retrieval.
+
 ## Current checkpoint - 2026-12-26
 
 Phase 1 graph ingestion, replay, and evidence provenance are complete for the current corpus. The learner signed off on Phase 2 after the code reorganization. Phase 3 routing design is the next milestone.

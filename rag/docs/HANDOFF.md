@@ -2,7 +2,7 @@
 
 ## Phase 3 kickoff — 2026-12-31
 
-Routing design introduced. Resume by reviewing the learner's route labels for a definition, a relationship lookup, and a question that needs both. Build a small labeled evaluation set next, then agree on the classifier output and fallback before wiring retrieval. The existing graph reader performs a name-based PROVIDES lookup, and the HNSW retriever returns chunk text and provenance. No router was implemented or run. See [LEARNING_LOG.md](LEARNING_LOG.md) and [DECISIONS.md](DECISIONS.md). The snapshot below records the Phase 2 closeout.
+Task 1 is complete. The learner approved the plan and classified the first three examples as vector, graph, and hybrid. The [routing seed](../evaluation/routing_seed.json) separates those prompt examples from 11 held-out questions. The saved evidence passed offline verification. Resume with [Task 2](../tasks/todo.md#task-2--classify-with-a-validated-decision). Explain the distinction between an intentional hybrid decision and fallback, then validate the classifier with fake outputs before connecting either store. See [LEARNING_LOG.md](LEARNING_LOG.md) and [DECISIONS.md](DECISIONS.md). The snapshot below records the Phase 2 closeout.
 
 ## Current resume snapshot - 2026-12-26
 
