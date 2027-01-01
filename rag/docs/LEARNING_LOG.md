@@ -1,5 +1,9 @@
 # Learning log — actual progress
 
+## Phase 3 classifier decisions — 2026-12-31
+
+Discussed the distinction between choosing the right evidence route and having usable input for that route. The implementation exercise binds three calibration examples to a structured classifier, validates the graph request separately, and keeps intentional hybrid distinct from three fallback reasons. Offline tests exercised these paths. Learner reasoning about abstention and missing graph inputs remains to be assessed. Next learning step is to trace a vector question through the query embedding into the ranked passages. No numbered lesson assigned.
+
 ## Phase 3 routing labels — 2026-12-31
 
 The learner assigned vector to the `model_construct()` question, graph to the `model_validate` path, and hybrid to the mixed validation question. These are the three calibration entries in the [routing seed](../evaluation/routing_seed.json). The held-out set separates expected route from graph outcome. For example, an unqualified `BaseModel` question still calls for graph evidence even though two saved nodes match the name. The learner demonstrated route selection on the three exercise prompts. Ability to explain classification fallback remains to be assessed in Task 2. No numbered lesson assigned.

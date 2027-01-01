@@ -1,6 +1,6 @@
 # Architecture
 
-## Current actual architecture · 2026-12-26
+## Current actual architecture · 2026-12-31
 
 | Stage | Entry point or artifact | Output |
 |---|---|---|
@@ -14,8 +14,9 @@
 | Vector retrieval | `src/rag/vector_retrieval.py` | `retrieve_hnsw` accepts a query embedding and returns up to k passages with text, document and graph identifiers, and cosine distance. The embedding demo still uses the selected passage lookup |
 | PostgreSQL | `docker-compose.yml` and `chunk_embeddings` | PostgreSQL 16 with pgvector 1.0.0 stores the 84 corpus passage vectors and their metadata |
 | Retrieval evaluation | `evaluation/` | Exact cosine baseline, HNSW comparison, and six questions with labeled chunk IDs |
+| Route classification | `src/rag/routing.py` | Binds a configured chat model to the few-shot prompt and returns a validated route, reason, and optional graph request. Verified offline |
 
-Phase 1 verified the graph against Neo4j and the source chunks. Phase 2 verified the vector path and shared chunk IDs. Examples and evaluation import reusable application modules from `src/rag/`. Benchmark scoring and query plan controls stay in `evaluation/`. Routing, grounded answers, and the API are future phases.
+Phase 1 verified the graph against Neo4j and the source chunks. Phase 2 verified the vector path and shared chunk IDs. Examples and evaluation import reusable application modules from `src/rag/`. Benchmark scoring and query plan controls stay in `evaluation/`. Phase 3 classification is available offline. Retrieval dispatch, live routing evaluation, grounded answers, and the API are pending.
 
 ## Phase 1 batched extraction - 2026-12-12
 

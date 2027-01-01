@@ -2,7 +2,7 @@
 
 ## Phase 3 kickoff — 2026-12-31
 
-Task 1 is complete. The learner approved the plan and classified the first three examples as vector, graph, and hybrid. The [routing seed](../evaluation/routing_seed.json) separates those prompt examples from 11 held-out questions. The saved evidence passed offline verification. Resume with [Task 2](../tasks/todo.md#task-2--classify-with-a-validated-decision). Explain the distinction between an intentional hybrid decision and fallback, then validate the classifier with fake outputs before connecting either store. See [LEARNING_LOG.md](LEARNING_LOG.md) and [DECISIONS.md](DECISIONS.md). The snapshot below records the Phase 2 closeout.
+Task 1 was committed as `3da4958`. Task 2 is complete and uncommitted for learner review. The [classifier](../src/rag/routing.py) distinguishes intentional hybrid from abstention, invalid output, and provider error. The focused tests and full suite passed offline. After the learner's next reply clears Task 2 for commit, resume with [Task 3](../tasks/todo.md#task-3--retrieve-passages-from-a-question) and turn a question into an HNSW lookup. Start the learning review by tracing what happens when the classifier selects graph with a null graph request, then connect the vector question, query embedding, and ranked passages. See [LEARNING_LOG.md](LEARNING_LOG.md) and [DECISIONS.md](DECISIONS.md). The snapshot below records the Phase 2 closeout.
 
 ## Current resume snapshot - 2026-12-26
 

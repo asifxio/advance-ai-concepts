@@ -1,5 +1,9 @@
 # Implementation log
 
+## Phase 3 classifier verified offline — 2026-12-31
+
+Added `src/rag/routing.py` and `tests/test_routing.py`. The validated classifier returns graph, vector, or hybrid with optional bounded graph inputs and distinct reasons for intentional selection, abstention, invalid output, and provider failure. `uv run --no-cache --offline --no-sync --locked python -m pytest tests/test_routing.py` passed all 26 tests. The full suite with the same options passed all 30 tests with 18 dependency warnings. The ordinary `uv run` command could not write its interpreter cache in this environment. A separate offline check used the installed LangChain Google GenAI adapter with simulated generation and confirmed that valid JSON parsed and malformed output became `invalid_output`. Live model calls and database dispatch are pending. Next is the vector path in Task 3 after Task 2 review and commit.
+
 ## Phase 3 routing seed verified offline — 2026-12-31
 
 Added `evaluation/routing_seed.json` with three calibration and 11 held-out questions. An inline check using `.venv/Scripts/python.exe` parsed the JSON and verified distinct question IDs and text, split and route counts, nine saved relationship IDs and their direction, and 14 referenced chunk IDs. It checked the source quotes, the two-edge aggregation, the two namespaced `BaseModel` candidates, the absence of `PROVIDES` edges, and shared chunk IDs in both held-out hybrid cases. The first run identified an incorrect `Pets` relationship ID. The full check passed after correcting it. No model or database calls were made. Next is the classifier contract and offline fallback checks.

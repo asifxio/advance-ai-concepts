@@ -6,6 +6,8 @@ Use a few-shot classifier with a validated graph/vector/hybrid enum. Use hybrid 
 
 The learner approved the [plan](../tasks/plan.md#proposed-design) and confirmed `hybrid` for intentionally mixed evidence. The plan proposes an explicit abstention signal as the initial confidence policy and gives invalid output and classifier failure distinct fallback reasons. This keeps the first evaluation interpretable without assuming a calibrated numeric score. The [fixture](../evaluation/routing_seed.json) records intended route separately from graph outcome so ambiguity and unavailable templates can be scored independently of route choice. The planned graph cases now include a held-out `EXTENDS` path alongside `USES` and `BELONGS_TO`.
 
+Task 2 implements that policy in [`rag.routing`](../src/rag/routing.py). An explicit null graph request preserves a valid route when the question calls for an unavailable graph operation. An invalid graph request invalidates the response and clears the graph input on fallback. A validated graph request can be preserved on abstention. Graph input is limited to a recognized intent, an allowed relationship type, and at most two bounded entity mentions. The configured chat model is supplied by the caller so classifier tests can run offline. Live confidence behavior will be measured on the held-out set.
+
 ## Application and evaluation layout
 
 Keep reusable corpus, vector storage, retrieval code, and the corpus loading command in `src/rag/`. Keep benchmarks, metrics, and seed labels in `evaluation/`, and demos in `examples/`. These modules provide the current entry points and supersede the historical `scripts/` layout.

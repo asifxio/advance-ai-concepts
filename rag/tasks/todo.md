@@ -24,13 +24,13 @@ Implement few-shot route selection with a validated decision, graph intent when 
 
 **Acceptance criteria**
 
-- [ ] Validate `graph`, `vector`, and `hybrid` decisions and allow only recognized graph intents and bounded inputs.
-- [ ] Make valid abstention, invalid output, and a classifier call failure select `hybrid`, each with an explicit reason distinct from planned hybrid.
-- [ ] A missing or invalid graph request cannot execute a template. The dispatcher can still use vectors for a hybrid fallback.
+- [x] Validate `graph`, `vector`, and `hybrid` decisions and allow only recognized graph intents and bounded inputs.
+- [x] Make valid abstention, invalid output, and a classifier call failure select `hybrid`, each with an explicit reason distinct from planned hybrid.
+- [x] Keep the graph request empty when no valid graph inputs are available. The decision still carries the route so the future dispatcher can run vectors for hybrid or report a skipped graph lookup.
 
 **Verification**
 
-- [ ] Run `uv run --locked pytest tests/test_routing.py` with fake classifier outputs and errors.
+- [x] All 26 focused tests passed with `uv run --no-cache --offline --no-sync --locked python -m pytest tests/test_routing.py`. The full suite passed all 30 tests with the same options.
 
 - **Dependencies** Task 1 and design review.
 - **Likely files** `src/rag/routing.py`, `tests/test_routing.py`.
