@@ -1,5 +1,9 @@
 # Implementation log
 
+## Phase 3 vector path — 2026-12-31
+
+Task 3 added `retrieve_question_passages` and six offline test cases. The full suite passed 36 tests. A read-only PostgreSQL check with the saved vector for chunk_03e1a40588f03235d6eb matched the exact top five. Automatic approval review blocked sending the evaluation question to Google for live embedding. The assistant made no external call. The learner subsequently ran `uv run python -m evaluation.live_embedding_check` for the Pydantic trusted-data question and reported the same five IDs in the same order for HNSW and exact search. Both labeled chunks appeared at ranks 1 and 3.
+
 ## Phase 3 classifier verified offline — 2026-12-31
 
 Added `src/rag/routing.py` and `tests/test_routing.py`. The validated classifier returns graph, vector, or hybrid with optional bounded graph inputs and distinct reasons for intentional selection, abstention, invalid output, and provider failure. `uv run --no-cache --offline --no-sync --locked python -m pytest tests/test_routing.py` passed all 26 tests. The full suite with the same options passed all 30 tests with 18 dependency warnings. The ordinary `uv run` command could not write its interpreter cache in this environment. A separate offline check used the installed LangChain Google GenAI adapter with simulated generation and confirmed that valid JSON parsed and malformed output became `invalid_output`. Live model calls and database dispatch are pending. Next is the vector path in Task 3 after Task 2 review and commit.

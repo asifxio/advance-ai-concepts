@@ -1,5 +1,9 @@
 # Learning log — actual progress
 
+## Phase 3 vector path — 2026-12-31
+
+Task 3 traced a question through the stored embedding model, query task type, and HNSW ranking. Offline tests distinguished empty results from provider and database failures. The learner has not yet been assessed on this path.
+
 ## Phase 3 classifier decisions — 2026-12-31
 
 Discussed the distinction between choosing the right evidence route and having usable input for that route. The implementation exercise binds three calibration examples to a structured classifier, validates the graph request separately, and keeps intentional hybrid distinct from three fallback reasons. Offline tests exercised these paths. Learner reasoning about abstention and missing graph inputs remains to be assessed. Next learning step is to trace a vector question through the query embedding into the ranked passages. No numbered lesson assigned.

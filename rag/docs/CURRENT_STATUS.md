@@ -1,5 +1,9 @@
 # Current status
 
+## Phase 3 vector path — 2026-12-31
+
+Task 3 is complete and uncommitted for review. The question-to-passage entry point passed six focused cases in the 36-test suite, and local HNSW and exact search matched with an injected saved vector. The learner verified the live Google embedding check. HNSW matched exact top-five order and retrieved both labels.
+
 ## Phase 3 design checkpoint — 2026-12-31
 
 Phase 3 Tasks 1 and 2 are complete. The [routing seed](../evaluation/routing_seed.json) contains three learner-labeled calibration questions and 11 held-out questions. [`rag.routing`](../src/rag/routing.py) validates route decisions and records the reason when it selects hybrid. All 26 focused routing tests passed offline. The current graph reader supports name-based `PROVIDES` lookups, and the saved corpus contains no edges of that type. Question-to-passage retrieval is next in the [task checklist](../tasks/todo.md). Retrieval dispatch and live evaluation are pending. The Phase 2 implementation checkpoint follows.

@@ -1,5 +1,9 @@
 # Handoff — resume existing project
 
+## Phase 3 vector path — 2026-12-31
+
+Task 2 was committed as c869e76. Task 3 is complete and uncommitted for review. After review and commit, begin Task 4 by tracing entity mentions to stable IDs and then to directed edges and evidence. The learner verified the live vector embedding smoke check with `uv run python -m evaluation.live_embedding_check`.
+
 ## Phase 3 kickoff — 2026-12-31
 
 Task 1 was committed as `3da4958`. Task 2 is complete and uncommitted for learner review. The [classifier](../src/rag/routing.py) distinguishes intentional hybrid from abstention, invalid output, and provider error. The focused tests and full suite passed offline. After the learner's next reply clears Task 2 for commit, resume with [Task 3](../tasks/todo.md#task-3--retrieve-passages-from-a-question) and turn a question into an HNSW lookup. Start the learning review by tracing what happens when the classifier selects graph with a null graph request, then connect the vector question, query embedding, and ranked passages. See [LEARNING_LOG.md](LEARNING_LOG.md) and [DECISIONS.md](DECISIONS.md). The snapshot below records the Phase 2 closeout.

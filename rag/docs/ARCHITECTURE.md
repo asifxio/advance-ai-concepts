@@ -1,5 +1,9 @@
 # Architecture
 
+## Phase 3 vector path — 2026-12-31
+
+The vector entry point is `retrieve_question_passages` in `src/rag/vector_retrieval.py`. It embeds a question with the stored model and query task type, then delegates to `retrieve_hnsw`. An injected embedder supports offline checks.
+
 ## Current actual architecture · 2026-12-31
 
 | Stage | Entry point or artifact | Output |

@@ -42,13 +42,13 @@ Provide a question-to-vector retrieval entry point by reusing the existing HNSW 
 
 **Acceptance criteria**
 
-- [ ] Embed with the stored model and `RETRIEVAL_QUERY`, and use the existing HNSW defaults unless the caller specifies valid overrides.
-- [ ] Return the existing ranked passage records including text, chunk ID, and distance. Expose empty results and failures distinctly for the dispatcher.
+- [x] Embed with the stored model and `RETRIEVAL_QUERY`, and use the existing HNSW defaults unless the caller specifies valid overrides.
+- [x] Return the existing ranked passage records including text, chunk ID, and distance. Expose empty results and failures distinctly for the dispatcher.
 
 **Verification**
 
-- [ ] Run `uv run --locked pytest tests/test_vector_retrieval.py` with a fake embedder and store.
-- [ ] When local PostgreSQL and the embedding provider are available, verify a known question independently and compare chunk IDs with the existing exact benchmark.
+- [x] The full offline suite passed all 36 tests, including six vector tests with a fake embedder and store.
+- [x] A read-only local PostgreSQL smoke check with an injected saved vector matched all five exact results. The learner ran `uv run python -m evaluation.live_embedding_check`. HNSW matched the exact top five in order and returned both labeled chunks.
 
 - **Dependencies** Task 1 and the Phase 2 vector index.
 - **Likely files** `src/rag/vector_retrieval.py`, `tests/test_vector_retrieval.py`.
@@ -56,8 +56,8 @@ Provide a question-to-vector retrieval entry point by reusing the existing HNSW 
 
 ## Checkpoint — Labels and independent vector path
 
-- [ ] The evaluation split and classification fallback are reviewable offline.
-- [ ] Run `uv run --locked pytest` and record whether the independent vector smoke check has run.
+- [x] The evaluation split and classification fallback are reviewable offline.
+- [x] The full suite and the independent saved-vector PostgreSQL check passed. The learner also verified the live Google embedding and PostgreSQL search.
 
 ## Task 4 — Retrieve supported graph paths
 

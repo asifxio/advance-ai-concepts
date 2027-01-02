@@ -4,6 +4,8 @@ import json
 from dataclasses import dataclass
 from math import isfinite
 
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
+
 from rag.vector_index import DIMENSIONS, MODEL_NAME
 
 HNSW_TOP_K = """
@@ -35,14 +37,32 @@ def configure_hnsw_search(conn, ef_search):
     conn.execute("SELECT set_config('hnsw.ef_search', %s, true)", (str(ef_search),))
 
 
-def retrieve_hnsw(conn, query_vector, *, k=5, ef_search=None):
-    """Return up to k passages for a query embedded with MODEL_NAME."""
+def _search_effort(k, ef_search):
     if not isinstance(k, int) or isinstance(k, bool) or not 1 <= k <= 1000:
         raise ValueError("k must be an integer between 1 and 1000")
     if ef_search is None:
         ef_search = max(10, k)
     if not isinstance(ef_search, int) or isinstance(ef_search, bool) or not k <= ef_search <= 1000:
         raise ValueError("ef_search must be an integer between k and 1000")
+    return ef_search
+
+
+def retrieve_question_passages(conn, question: str, *, k=5, ef_search=None, embedder=None):
+    """Embed a question and return ranked passages. An injected embedder must use MODEL_NAME."""
+    ef_search = _search_effort(k, ef_search)
+    if not isinstance(question, str) or not question.strip():
+        raise ValueError("Expected a non-empty question")
+    if embedder is None:
+        embedder = GoogleGenerativeAIEmbeddings(model=MODEL_NAME)
+    query_vector = embedder.embed_query(
+        question, task_type="RETRIEVAL_QUERY", output_dimensionality=DIMENSIONS,
+    )
+    return retrieve_hnsw(conn, query_vector, k=k, ef_search=ef_search)
+
+
+def retrieve_hnsw(conn, query_vector, *, k=5, ef_search=None):
+    """Return up to k passages for a query embedded with MODEL_NAME."""
+    ef_search = _search_effort(k, ef_search)
     if len(query_vector) != DIMENSIONS or not all(isfinite(value) for value in query_vector):
         raise ValueError(f"Expected a query embedding with {DIMENSIONS} finite values")
     if not any(query_vector):
