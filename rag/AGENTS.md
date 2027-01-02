@@ -34,6 +34,6 @@ Do not create invented entries to fill gaps. Preserve prior entries and evidence
 
 
 ## Git commit attribution
-After a certain progress is made, e.g. finishing a phase with human confirmation, or a sub phase, make a git commit.
+After a task is complete, leave its changes uncommitted for review. When the learner's following reply has no outstanding questions about that task, commit its changes before starting the next task.
 When you create a Git commit for changes you helped make, keep the configured Git author and add this trailer once, after a blank line at the end of the commit message:
 Co-authored-by: Codex <codex@openai.com>

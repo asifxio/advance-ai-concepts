@@ -1,5 +1,17 @@
 # Implementation log
 
+## Phase 3 vector path — 2026-12-31
+
+Task 3 added `retrieve_question_passages` and six offline test cases. The full suite passed 36 tests. A read-only PostgreSQL check with the saved vector for chunk_03e1a40588f03235d6eb matched the exact top five. Automatic approval review blocked sending the evaluation question to Google for live embedding. The assistant made no external call. The learner subsequently ran `uv run python -m evaluation.live_embedding_check` for the Pydantic trusted-data question and reported the same five IDs in the same order for HNSW and exact search. Both labeled chunks appeared at ranks 1 and 3.
+
+## Phase 3 classifier verified offline — 2026-12-31
+
+Added `src/rag/routing.py` and `tests/test_routing.py`. The validated classifier returns graph, vector, or hybrid with optional bounded graph inputs and distinct reasons for intentional selection, abstention, invalid output, and provider failure. `uv run --no-cache --offline --no-sync --locked python -m pytest tests/test_routing.py` passed all 26 tests. The full suite with the same options passed all 30 tests with 18 dependency warnings. The ordinary `uv run` command could not write its interpreter cache in this environment. A separate offline check used the installed LangChain Google GenAI adapter with simulated generation and confirmed that valid JSON parsed and malformed output became `invalid_output`. Live model calls and database dispatch are pending. Next is the vector path in Task 3 after Task 2 review and commit.
+
+## Phase 3 routing seed verified offline — 2026-12-31
+
+Added `evaluation/routing_seed.json` with three calibration and 11 held-out questions. An inline check using `.venv/Scripts/python.exe` parsed the JSON and verified distinct question IDs and text, split and route counts, nine saved relationship IDs and their direction, and 14 referenced chunk IDs. It checked the source quotes, the two-edge aggregation, the two namespaced `BaseModel` candidates, the absence of `PROVIDES` edges, and shared chunk IDs in both held-out hybrid cases. The first run identified an incorrect `Pets` relationship ID. The full check passed after correcting it. No model or database calls were made. Next is the classifier contract and offline fallback checks.
+
 ## Reusable application HNSW retrieval
 
 Added `retrieve_hnsw` in `src/rag/vector_retrieval.py`. It validates the query vector and search settings, returns typed passage records, and rolls back its local planner settings when the read finishes. The evaluation runner shares the planner configuration while retaining the benchmarks and metrics in `evaluation/`. A live read using a saved embedding confirmed the HNSW plan, top-three order, passage metadata, and settings isolation inside an existing transaction. Four existing tests passed.
